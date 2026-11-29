@@ -1814,6 +1814,10 @@ html.can-reveal .reveal.is-in {
   object-position: center 62%;
 }
 
+.photo-break.photo-haul img {
+  object-position: center center;
+}
+
 .inline-photo {
   margin: 1.2rem 0 0;
 }
