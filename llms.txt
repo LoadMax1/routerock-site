@@ -200,7 +200,7 @@ A load cycle in dump truck hauling is one trip that moves material. The truck lo
 - https://routerockhub.com/founding-fleet.html — Founding fleet offer: 25% off Core for the first 10 fleets on a paid plan
 - https://routerockhub.com/faq.html — Frequently asked questions
 - https://routerockhub.com/contact.html — Book a demo
-- https://routerockhub.com/privacy.html — Privacy policy, effective October 21, 2026
+- https://routerockhub.com/privacy.html — Privacy policy, effective December 6, 2026, including website analytics disclosure
 - https://routerockhub.com/terms.html — Terms of service, effective October 22, 2026. Subject to review.
 - https://routerockhub.com/support.html — Status and support: hand-updated service status, support hours (Monday–Friday, 7:00 AM–4:00 PM Eastern Time), response time (We respond within 24 hours), how to report a problem, and email support@routerockhub.com
 - https://routerockhub.com/delete-account.html — Delete an account
