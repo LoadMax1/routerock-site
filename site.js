@@ -1,5 +1,157 @@
 (function () {
   document.documentElement.classList.add("js");
+
+  // Bind before any later code can throw. The form action is FormSubmit, so a
+  // missed listener still must not POST this page (GitHub Pages returns 405).
+  var demoForm = document.getElementById("demo-form");
+  if (demoForm) {
+    var demoStatus = document.getElementById("demo-form-status");
+    var demoSubmit = demoForm.querySelector("[type='submit']");
+
+    function demoValue(id) {
+      var field = document.getElementById(id);
+      return field ? field.value.trim() : "";
+    }
+
+    function demoFieldMessage(input) {
+      if (input.validity.valueMissing) {
+        if (input.id === "demo-name") return "Enter your name.";
+        if (input.id === "demo-company") return "Enter your company.";
+        if (input.id === "demo-email") return "Enter your email.";
+        if (input.id === "demo-trucks") return "Enter how many trucks are in the fleet.";
+        return "Fill in this field.";
+      }
+      if (input.validity.typeMismatch && input.type === "email") return "Enter a valid email.";
+      return input.validationMessage || "Check this field.";
+    }
+
+    function clearDemoErrors() {
+      demoForm.querySelectorAll(".field-error").forEach(function (node) {
+        node.textContent = "";
+      });
+      demoForm.querySelectorAll("input, textarea").forEach(function (field) {
+        field.removeAttribute("aria-invalid");
+      });
+    }
+
+    function showDemoErrors() {
+      var firstInvalid = null;
+      demoForm.querySelectorAll("input, textarea").forEach(function (field) {
+        if (field.type === "hidden" || field.name === "_honey") return;
+        if (field.checkValidity()) return;
+        if (!firstInvalid) firstInvalid = field;
+        field.setAttribute("aria-invalid", "true");
+        var error = document.getElementById(field.getAttribute("aria-describedby") || "");
+        if (error) error.textContent = demoFieldMessage(field);
+      });
+      if (firstInvalid) firstInvalid.focus();
+    }
+
+    function showDemoStatus(kind, message) {
+      if (!demoStatus) return;
+      demoStatus.hidden = false;
+      demoStatus.className = "form-status is-" + kind;
+      demoStatus.textContent = message;
+      demoStatus.focus();
+    }
+
+    demoForm.addEventListener(
+      "submit",
+      function (event) {
+        event.preventDefault();
+        clearDemoErrors();
+        if (demoStatus) {
+          demoStatus.hidden = true;
+          demoStatus.textContent = "";
+          demoStatus.className = "form-status";
+        }
+        demoForm.querySelectorAll("[required]").forEach(function (field) {
+          field.value = field.value.trim();
+        });
+        if (!demoForm.checkValidity()) {
+          showDemoErrors();
+          return;
+        }
+
+        var honey = demoForm.querySelector("[name='_honey']");
+        if (honey && honey.value.trim()) {
+          demoForm.hidden = true;
+          showDemoStatus(
+            "success",
+            "Request sent. It went to demo@routerockhub.com. We'll use the email you entered to set up the demo."
+          );
+          return;
+        }
+
+        var email = demoValue("demo-email");
+        var payload = {
+          Name: demoValue("demo-name"),
+          Company: demoValue("demo-company"),
+          Email: email,
+          _replyto: email,
+          Phone: demoValue("demo-phone"),
+          "Trucks in fleet": demoValue("demo-trucks"),
+          Message: demoValue("demo-message"),
+          _subject: "RouteRock demo request",
+          _template: "table",
+          _captcha: "false",
+          _honey: ""
+        };
+
+        if (demoSubmit) demoSubmit.disabled = true;
+        var controller = typeof AbortController === "function" ? new AbortController() : null;
+        var timer = window.setTimeout(function () {
+          if (controller) controller.abort();
+        }, 20000);
+        var request = {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify(payload)
+        };
+        if (controller) request.signal = controller.signal;
+
+        fetch("https://formsubmit.co/ajax/demo@routerockhub.com", request)
+          .then(function (response) {
+            return response.text().then(function (text) {
+              var body = null;
+              try {
+                body = text ? JSON.parse(text) : null;
+              } catch (err) {
+                body = null;
+              }
+              return { ok: response.ok, body: body };
+            });
+          })
+          .then(function (result) {
+            window.clearTimeout(timer);
+            var accepted =
+              result.ok &&
+              result.body &&
+              (result.body.success === true || result.body.success === "true");
+            if (!accepted) throw new Error("formsubmit");
+            demoForm.hidden = true;
+            showDemoStatus(
+              "success",
+              "Request sent. It went to demo@routerockhub.com. We'll use the email you entered to set up the demo."
+            );
+            document.dispatchEvent(new CustomEvent("rr-demo-form-success"));
+          })
+          .catch(function () {
+            window.clearTimeout(timer);
+            if (demoSubmit) demoSubmit.disabled = false;
+            showDemoStatus(
+              "error",
+              "The form did not send. Try again, or email demo@routerockhub.com."
+            );
+          });
+      },
+      true
+    );
+  }
+
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var nodes = document.querySelectorAll(".reveal");
   var root = document.documentElement;
@@ -140,150 +292,6 @@
     });
   } else if (banner) {
     banner.hidden = true;
-  }
-
-  var demoForm = document.getElementById("demo-form");
-  if (demoForm) {
-    var demoStatus = document.getElementById("demo-form-status");
-    var demoSubmit = demoForm.querySelector("[type='submit']");
-
-    function demoFieldMessage(input) {
-      if (input.validity.valueMissing) {
-        if (input.name === "Name") return "Enter your name.";
-        if (input.name === "Company") return "Enter your company.";
-        if (input.name === "Email") return "Enter your email.";
-        if (input.name === "Trucks in fleet") return "Enter how many trucks are in the fleet.";
-        return "Fill in this field.";
-      }
-      if (input.validity.typeMismatch && input.type === "email") return "Enter a valid email.";
-      return input.validationMessage || "Check this field.";
-    }
-
-    function clearDemoErrors() {
-      var errors = demoForm.querySelectorAll(".field-error");
-      errors.forEach(function (node) {
-        node.textContent = "";
-      });
-      var fields = demoForm.querySelectorAll("input, textarea");
-      fields.forEach(function (field) {
-        field.removeAttribute("aria-invalid");
-      });
-    }
-
-    function showDemoErrors() {
-      var fields = demoForm.querySelectorAll("input, textarea");
-      var firstInvalid = null;
-      fields.forEach(function (field) {
-        if (field.type === "hidden" || field.name === "_honey") return;
-        if (field.checkValidity()) return;
-        if (!firstInvalid) firstInvalid = field;
-        field.setAttribute("aria-invalid", "true");
-        var error = document.getElementById(field.getAttribute("aria-describedby") || "");
-        if (error) error.textContent = demoFieldMessage(field);
-      });
-      if (firstInvalid) firstInvalid.focus();
-    }
-
-    function showDemoStatus(kind, message) {
-      if (!demoStatus) return;
-      demoStatus.hidden = false;
-      demoStatus.className = "form-status is-" + kind;
-      demoStatus.textContent = message;
-      demoStatus.focus();
-    }
-
-    demoForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-      clearDemoErrors();
-      if (demoStatus) {
-        demoStatus.hidden = true;
-        demoStatus.textContent = "";
-        demoStatus.className = "form-status";
-      }
-      var requiredFields = demoForm.querySelectorAll("[required]");
-      requiredFields.forEach(function (field) {
-        field.value = field.value.trim();
-      });
-      if (!demoForm.checkValidity()) {
-        showDemoErrors();
-        return;
-      }
-
-      var honey = demoForm.querySelector("[name='_honey']");
-      if (honey && honey.value.trim()) {
-        demoForm.hidden = true;
-        showDemoStatus(
-          "success",
-          "Request sent. It went to demo@routerockhub.com. We'll use the email you entered to set up the demo."
-        );
-        return;
-      }
-
-      var payload = {
-        Name: demoForm.querySelector("[name='Name']").value.trim(),
-        Company: demoForm.querySelector("[name='Company']").value.trim(),
-        Email: demoForm.querySelector("[name='Email']").value.trim(),
-        _replyto: demoForm.querySelector("[name='Email']").value.trim(),
-        Phone: demoForm.querySelector("[name='Phone']").value.trim(),
-        "Trucks in fleet": demoForm.querySelector("[name='Trucks in fleet']").value.trim(),
-        Message: demoForm.querySelector("[name='Message']").value.trim(),
-        _subject: "RouteRock demo request",
-        _template: "table",
-        _captcha: "false",
-        _honey: ""
-      };
-
-      if (demoSubmit) demoSubmit.disabled = true;
-      var controller = typeof AbortController === "function" ? new AbortController() : null;
-      var timer = window.setTimeout(function () {
-        if (controller) controller.abort();
-      }, 20000);
-
-      var request = {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify(payload)
-      };
-      if (controller) request.signal = controller.signal;
-
-      fetch("https://formsubmit.co/ajax/demo@routerockhub.com", request)
-        .then(function (response) {
-          return response.text().then(function (text) {
-            var body = null;
-            try {
-              body = text ? JSON.parse(text) : null;
-            } catch (err) {
-              body = null;
-            }
-            return { ok: response.ok, body: body };
-          });
-        })
-        .then(function (result) {
-          window.clearTimeout(timer);
-          var accepted =
-            result.ok &&
-            result.body &&
-            (result.body.success === true || result.body.success === "true");
-          if (!accepted) throw new Error("formsubmit");
-          demoForm.hidden = true;
-          showDemoStatus(
-            "success",
-            "Request sent. It went to demo@routerockhub.com. We'll use the email you entered to set up the demo."
-          );
-          document.dispatchEvent(new CustomEvent("rr-demo-form-success"));
-        })
-        .catch(function () {
-          window.clearTimeout(timer);
-          if (demoSubmit) demoSubmit.disabled = false;
-          showDemoStatus(
-            "error",
-            "The form did not send. Try again, or email demo@routerockhub.com."
-          );
-        });
-    });
   }
 
   if (!header) return;
