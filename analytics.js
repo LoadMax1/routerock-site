@@ -69,4 +69,9 @@
     },
     true
   );
+
+  // Fired by the contact demo form after FormSubmit accepts the request.
+  document.addEventListener("rr-demo-form-success", function () {
+    track("demo_form_submit");
+  });
 })();

@@ -210,9 +210,41 @@
       <div class="wrap page-intro">
         <p class="kicker">About 15 minutes</p>
         <h1>Book a demo</h1>
-        <p class="lede">The demo covers the driver flow and what the company can see today. Book a demo opens an email. Nothing is stored on this site.</p>
-        <p><a class="button button-lg" href="mailto:demo@routerockhub.com?subject=RouteRock%20demo%20request&amp;body=I%27d%20like%20to%20book%20a%20RouteRock%20demo.%0A%0AName%3A%0ACompany%3A%0AEmail%3A%0APhone%3A%0ATrucks%20in%20fleet%3A%0AMessage%3A%0A">Book a demo</a></p>
-        <p class="intro">The email uses the subject RouteRock demo request. The body asks for name, company, email, phone, trucks in fleet, and a message. It goes to <a href="mailto:demo@routerockhub.com">demo@routerockhub.com</a>.</p>
+        <p class="lede">The demo covers the driver flow and what the company can see today. Send the form. It emails demo@routerockhub.com.</p>
+        <form id="demo-form" class="demo-form" method="post" action="#demo" novalidate>
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="demo-honey">Leave blank</label>
+            <input id="demo-honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
+          </div>
+          <input type="hidden" name="_subject" value="RouteRock demo request">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <label for="demo-name">Name
+            <input id="demo-name" name="Name" type="text" autocomplete="name" required maxlength="120" aria-describedby="demo-name-error">
+            <span id="demo-name-error" class="field-error"></span>
+          </label>
+          <label for="demo-company">Company
+            <input id="demo-company" name="Company" type="text" autocomplete="organization" required maxlength="160" aria-describedby="demo-company-error">
+            <span id="demo-company-error" class="field-error"></span>
+          </label>
+          <label for="demo-email">Email
+            <input id="demo-email" name="Email" type="email" inputmode="email" autocomplete="email" required maxlength="160" aria-describedby="demo-email-error">
+            <span id="demo-email-error" class="field-error"></span>
+          </label>
+          <label for="demo-phone">Phone
+            <input id="demo-phone" name="Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40">
+          </label>
+          <label for="demo-trucks">Trucks in fleet
+            <input id="demo-trucks" name="Trucks in fleet" type="text" inputmode="text" autocomplete="off" required maxlength="40" aria-describedby="demo-trucks-error">
+            <span id="demo-trucks-error" class="field-error"></span>
+          </label>
+          <label for="demo-message">Message
+            <textarea id="demo-message" name="Message" rows="4" maxlength="2000" autocomplete="off"></textarea>
+          </label>
+          <button class="button button-lg" type="submit">Book a demo</button>
+        </form>
+        <p id="demo-form-status" class="form-status" role="alert" tabindex="-1" hidden></p>
+        <p class="intro demo-fallback">Or email <a href="mailto:demo@routerockhub.com">demo@routerockhub.com</a>.</p>
       </div>
     </section>
     <section class="section band-gray reveal" aria-labelledby="see-heading">
@@ -246,8 +278,8 @@
   <section class="cta-band road" aria-labelledby="demo-close">
     <div class="wrap">
       <h2 id="demo-close">Book a demo</h2>
-      <p>The email opens with the subject RouteRock demo request. Add your name, company, and how to reach you.</p>
-      <p><a class="button button-lg" href="mailto:demo@routerockhub.com?subject=RouteRock%20demo%20request&amp;body=I%27d%20like%20to%20book%20a%20RouteRock%20demo.%0A%0AName%3A%0ACompany%3A%0AEmail%3A%0APhone%3A%0ATrucks%20in%20fleet%3A%0AMessage%3A%0A">Book a demo</a></p>
+      <p>The form asks for name, company, email, phone, trucks in fleet, and a message. It emails demo@routerockhub.com.</p>
+      <p><a class="button button-lg" href="#demo">Book a demo</a></p>
     </div>
   </section>
   <footer class="site-footer road">

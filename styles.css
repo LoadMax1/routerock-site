@@ -956,6 +956,9 @@ a:hover {
   display: flex;
   align-items: center;
   min-height: 44px;
+  margin: -0.35rem -1rem;
+  padding: 0.35rem 1rem;
+  font-weight: 800;
 }
 
 .timeline {
@@ -2018,5 +2021,252 @@ html.offer-dismissed .offer-banner {
   .offer-banner,
   .faq-jump {
     display: none;
+  }
+}
+
+/* Haul-on-record strip, demo form, and the Pro tag. */
+.haul-strip {
+  background: #1f2a44;
+  color: #fff;
+  padding: 1.35rem 0 1.6rem;
+  border-top: 2px solid #f58220;
+  font-family: "Montserrat", system-ui, sans-serif;
+}
+
+.haul-strip h2 {
+  color: #fff;
+  font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+}
+
+.haul-steps {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.95rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.haul-steps li {
+  position: relative;
+  margin: 0;
+  padding: 0.85rem 0.95rem 0.95rem 1.55rem;
+  border-left: 5px solid #f58220;
+  border-radius: 0 14px 14px 0;
+  background: #fff;
+  color: #1f2a44;
+}
+
+.haul-steps li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  background-image: radial-gradient(circle, #1f2a44 2.4px, transparent 2.7px);
+  background-size: 14px 16px;
+  background-repeat: repeat-y;
+  background-position: center 7px;
+}
+
+.haul-step-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  color: #f58220;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.haul-index {
+  display: inline-grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: #f58220;
+  color: #1f2a44;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.haul-steps .haul-step-name + p {
+  margin-top: 0.35rem;
+  color: #1f2a44;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+#ocr-ticket-reading {
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+a.icon {
+  color: var(--color-orange);
+  text-decoration: none;
+}
+
+a.icon:hover,
+a.icon:focus-visible {
+  background: var(--color-orange);
+  color: var(--color-navy);
+}
+
+.card .outcome a,
+.card h3 a {
+  font-weight: 800;
+}
+
+.tag-orange {
+  border-color: #f58220;
+  background: #f58220;
+  color: #1f2a44;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-size: 0.78rem;
+  user-select: none;
+}
+
+.tier-notice .tag-orange {
+  display: table;
+  margin: 0 0 0.5rem;
+}
+
+.plans-follow {
+  margin-top: 1.35rem;
+}
+
+.demo-form {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 36rem;
+  margin-top: 1.2rem;
+}
+
+.demo-form[hidden] {
+  display: none;
+}
+
+.demo-form label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--color-navy);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.demo-form input:not([type="hidden"]),
+.demo-form textarea {
+  width: 100%;
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1.5px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-white);
+  color: var(--color-navy);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  min-height: 48px;
+}
+
+.demo-form textarea {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.demo-form input:not([type="hidden"]):focus-visible,
+.demo-form textarea:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+  border-color: var(--color-orange);
+}
+
+.demo-form input[aria-invalid="true"],
+.demo-form textarea[aria-invalid="true"] {
+  border-color: #9a3412;
+}
+
+.field-error {
+  color: #9a3412;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.demo-form .button {
+  justify-self: start;
+  margin-top: 0.15rem;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.demo-form .button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.form-status {
+  max-width: 36rem;
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+.form-status.is-success {
+  border-left: 4px solid #f58220;
+  background: var(--color-bg);
+}
+
+.form-status.is-error {
+  border-left: 4px solid #9a3412;
+  background: #fff4ec;
+}
+
+.demo-fallback {
+  margin-top: 0.9rem;
+}
+
+@media (min-width: 800px) {
+  .haul-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.6rem;
+    align-items: stretch;
+  }
+
+  .haul-steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.4rem;
+    right: -1.1rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-top: 3px solid #f58220;
+    border-right: 3px solid #f58220;
+    transform: rotate(45deg);
+  }
+}
+
+@media print {
+  .haul-strip,
+  .haul-strip h2,
+  .haul-strip p {
+    background: #fff;
+    color: #000;
   }
 }
