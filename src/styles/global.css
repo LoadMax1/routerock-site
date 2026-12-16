@@ -429,9 +429,23 @@ p { margin: 0 0 0.9rem; }
 .path img { width: 100%; height: 100%; object-fit: cover; }
 .path div { padding: 1rem 1rem 1.15rem; }
 .path h3 { margin: 0.45rem 0 0.35rem; font-size: clamp(1.8rem, 3vw, 2.5rem); }
-.film { grid-template-columns: 1.35fr 1fr 1fr 1fr; }
-.film a { display: block; overflow: hidden; background: var(--paper); min-height: 220px; }
-.film img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.film { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.film a {
+  display: block;
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--line);
+}
+.film img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  object-fit: cover;
+}
 .rate { background: var(--white); }
 .rate span { display: block; font-family: var(--sans); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .rate strong { display: block; margin: 0.35rem 0; font-size: 2.4rem; line-height: 1; }
@@ -658,7 +672,7 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; transition: opacity
 
 @media (max-width: 980px) {
   .mosaic, .plans, .flow, .why, .split, .section-head, .gallery, .footer-grid, .board, .why-grid, .path, .rates, .contact-layout, .cta-layout { grid-template-columns: 1fr 1fr; }
-  .film { grid-template-columns: 1fr 1fr; }
+  .film { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shot-lead, .gallery figure:first-child { grid-row: auto; }
   .flow article + article { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
   .plans { grid-template-columns: 1fr 1fr; }
@@ -685,7 +699,8 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; transition: opacity
   body { padding-bottom: 3.4rem; }
   .hero-copy { padding: 22vh 1.15rem 6.5rem; }
   .hero-copy h1 { font-size: clamp(2.7rem, 12vw, 3.6rem); }
-  .mosaic, .plans, .why, .split, .section-head, .gallery, .footer-grid, .flow, .board, .board.pair, .why-grid, .path, .rates, .film, .contact-layout, .cta-layout { grid-template-columns: 1fr; }
+  .mosaic, .plans, .why, .split, .section-head, .gallery, .footer-grid, .flow, .board, .board.pair, .why-grid, .path, .rates, .contact-layout, .cta-layout { grid-template-columns: 1fr; }
+  .film { grid-template-columns: minmax(0, 1fr); }
   .cta-copy { padding: 2.2rem 1.15rem 2.6rem; }
   .band { padding: 2.8rem 0; }
   .ledger thead { display: none; }
