@@ -1,0 +1,46 @@
+---
+import Base from "../layouts/Base.astro";
+import Picture from "../components/Picture.astro";
+const description = "Construction hauling software for dump-truck fleets moving dirt, aggregate, and asphalt. RouteRock is in early access in all 50 states, from the ticket and the clock toward billing.";
+---
+<Base title="Construction Hauling Software for Dump Trucks | RouteRock" description={description} path="/construction-hauling-software.html" image="/assets/og/hauling.jpg" imageAlt="RouteRock logo beside a dump truck on a quarry floor" crumbs={[{name:"Home",path:"/"},{name:"Construction hauling",path:"/construction-hauling-software.html"}]} serviceName="Construction hauling software" serviceDescription={description} faqIds={["what-is-construction-hauling-software","is-routerock-construction-hauling-software","who-is-construction-hauling-software-for","what-is-geofencing-in-dump-truck-hauling","what-is-a-load-cycle-in-dump-truck-hauling"]}>
+  <section class="band band-white page-intro">
+    <div class="wrap split">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>Construction hauling</li></ol></nav>
+        <p class="kicker">Early access</p>
+        <h1>Construction hauling software for dump-truck fleets.</h1>
+        <p class="answer">Dirt, aggregate, and asphalt hauls need a ticket, a clock time, and a record the company can see. RouteRock is in early access for fleets in all 50 states. Ticket capture is on the <a href="/features.html">dump truck ticketing app</a>. The shift order is on <a href="/how-it-works.html">haul ticket tracking</a>.</p>
+      </div>
+      <figure data-parallax>
+        <Picture base="/assets/photos/quarry-dump" widths={[640, 960, 1400, 1600]} width="1600" height="981" sizes="(min-width: 860px) 460px, 100vw" alt="A dump truck on a quarry floor" loading="eager" fetchpriority="high" />
+      </figure>
+    </div>
+  </section>
+  <section class="band band-paper">
+    <div class="wrap">
+      <h2>What construction hauling software covers</h2>
+      <p>A driver leaves with a load ticket. The office needs that ticket and the hours. The company needs to see which truck was on the shift. The category usually runs from dispatch through billing.</p>
+      <p>RouteRock's focus today is the ticket photo, driver time, and GPS while the driver is clocked in. <a href="/dispatch.html">Dispatch</a>, <a href="/invoicing.html">invoicing</a>, and driver payroll are in beta with a small group of early-access fleets. The rest of that path is on the roadmap. No launch date is listed.</p>
+      <div class="mosaic">
+        <a class="shot" href="/time-clock.html"><div><p class="tag">Available now</p><h3>Driver time</h3><p>Clock in and out. Times fill in. Drivers cannot edit them.</p></div></a>
+        <a class="shot" href="/digital-load-tickets.html"><div><p class="tag">Available now</p><h3>Load tickets</h3><p>A photo from the camera or the gallery, plus missing-ticket alerts.</p></div></a>
+        <a class="shot" href="/driver-app.html"><div><p class="tag">Available now</p><h3>On-shift GPS</h3><p>Location runs only during the shift and stops at clock-out.</p></div></a>
+      </div>
+    </div>
+  </section>
+  <section class="band band-white">
+    <div class="wrap why">
+      <div>
+        <h2>Who it is for</h2>
+        <p>Dispatchers, office admins, and drivers at dump-truck fleets. RouteRock is for fleets in all 50 states and is in early access.</p>
+      </div>
+      <div>
+        <h3>A load cycle</h3>
+        <p>One trip that moves material. The truck loads, hauls, dumps, and returns. The cycle produces a ticket. In RouteRock the driver photographs that ticket while on shift. Assigning the job is part of dispatch, which is in beta. Arrival times are not included.</p>
+        <p>Geofencing, a boundary around a load site or a dump site, is on the roadmap. GPS while clocked in is available now.</p>
+        <p><a href="/pricing.html">Pricing</a> is per registered truck. <a href="/articles/">Articles</a> cover lost tickets, paper versus a photo, hour disputes, and pits with no signal.</p>
+      </div>
+    </div>
+  </section>
+</Base>

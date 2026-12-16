@@ -1,0 +1,89 @@
+---
+import Base from "../layouts/Base.astro";
+const description = "RouteRock pricing for dump truck fleets: Free for 1 truck, Core $15 and Pro $25 per truck per month, 20% off billed annually. No setup fee, no contract.";
+---
+<Base title="Dump truck ticketing software pricing | RouteRock" description={description} path="/pricing.html" image="/assets/og/pricing.jpg" imageAlt="RouteRock logo beside an articulated dump truck" crumbs={[{name:"Home",path:"/"},{name:"Pricing",path:"/pricing.html"}]} faqIds={["how-much-does-routerock-cost","is-there-a-free-plan","what-is-included-in-core-today","are-the-pro-features-available-today","what-is-the-founding-fleet-offer","how-is-a-fleet-with-26-or-more-trucks-priced"]}>
+  <section class="band band-white page-intro">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>Pricing</li></ol></nav>
+      <h1>Dump truck ticketing software pricing</h1>
+      <p class="answer">RouteRock is priced per registered truck per month. A registered truck is a truck on the company's roster in the company portal. Start with 1 truck free. No setup fee, no contract, and unlimited users on paid plans. Annual billing is 20% off. Prices are in US dollars.</p>
+    </div>
+  </section>
+  <section class="band band-paper" aria-labelledby="plans">
+    <div class="wrap">
+      <h2 id="plans">Plans</h2>
+      <div class="plans">
+        <article class="plan" id="free">
+          <h3>Free</h3>
+          <p class="amount">$0</p>
+          <p class="sub">1 truck and 1 driver</p>
+          <ul>
+            <li>Time clock. Drivers cannot edit the times.</li>
+            <li>Digital load tickets from the camera or gallery.</li>
+            <li>Ticket history and missing-ticket alerts.</li>
+            <li>Offline queue for clock events.</li>
+            <li>Company portal for trucks and sub-haulers.</li>
+            <li>GPS is not included.</li>
+          </ul>
+          <a class="button" href="/contact.html#demo">Book a demo</a>
+        </article>
+        <article class="plan" id="core">
+          <h3>Core</h3>
+          <p class="amount">$15</p>
+          <p class="sub">per truck / month, or $12 billed annually</p>
+          <ul>
+            <li>Everything in Free.</li>
+            <li>GPS while clocked in. It stops at clock-out.</li>
+            <li>Offline queue for clock events and GPS points.</li>
+            <li>Company visibility of clock times, ticket photos, and on-shift location.</li>
+            <li>Unlimited users. No truck minimum.</li>
+          </ul>
+          <a class="button" href="/contact.html#demo">Book a demo</a>
+        </article>
+        <article class="plan plan-pro" id="pro">
+          <h3>Pro <span class="tag-soon">Coming soon</span></h3>
+          <p class="amount">$25</p>
+          <p class="sub">per truck / month, or $20 billed annually</p>
+          <ul>
+            <li>Pro is not sold. It opens when the added features ship.</li>
+            <li>Beta: ticket reading (OCR).</li>
+            <li>Beta: dispatch board and sub-hauler dispatch.</li>
+            <li>Beta: driver payroll.</li>
+            <li>On the roadmap: driver settlements and QuickBooks-style export.</li>
+          </ul>
+          <a class="button" href="/contact.html#demo">Book a demo</a>
+        </article>
+        <article class="plan" id="fleet">
+          <h3>Fleet</h3>
+          <p class="amount">Quote</p>
+          <p class="sub">26 or more trucks</p>
+          <ul>
+            <li>Everything in Pro, for 26 or more trucks.</li>
+            <li>Volume pricing by quote.</li>
+            <li>Unlimited users.</li>
+          </ul>
+          <a class="button" href="/contact.html#demo">Book a demo</a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="band band-white" aria-labelledby="calculator">
+    <div class="wrap">
+      <h2 id="calculator">What a roster costs</h2>
+      <p>Monthly versus annual, using the published Core rates. Pro is Coming soon and is not included. Fleet, at 26 or more trucks, is a quote.</p>
+      <form id="cost-calc" class="calc">
+        <label for="calc-trucks">Trucks on the roster
+          <input id="calc-trucks" type="number" min="1" max="500" value="8" inputmode="numeric" />
+        </label>
+        <fieldset class="calc-cycles">
+          <legend>Billing</legend>
+          <label><input type="radio" name="cycle" value="month" checked /> Monthly</label>
+          <label><input type="radio" name="cycle" value="year" /> Annual</label>
+        </fieldset>
+        <p id="calc-result" class="calc-result" aria-live="polite"></p>
+        <p class="note">Founding offer: Core at $11.25 per truck per month for the first 10 fleets. It does not stack with the annual discount. <a href="/founding-fleet.html">Read the founding fleet offer</a>.</p>
+      </form>
+    </div>
+  </section>
+</Base>

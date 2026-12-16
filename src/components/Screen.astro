@@ -1,0 +1,28 @@
+---
+interface Props {
+  id: string;
+  alt: string;
+  loading?: "lazy" | "eager";
+}
+const { id, alt, loading = "lazy" } = Astro.props;
+---
+
+<div class="phone">
+  <picture>
+    <source
+      type="image/avif"
+      srcset={`/assets/screens/${id}-390.avif 390w, /assets/screens/${id}-780.avif 780w`}
+      sizes="280px"
+    />
+    <img
+      src={`/assets/screens/${id}-780.webp`}
+      srcset={`/assets/screens/${id}-390.webp 390w, /assets/screens/${id}-780.webp 780w`}
+      sizes="280px"
+      width="390"
+      height="845"
+      alt={alt}
+      loading={loading}
+      decoding="async"
+    />
+  </picture>
+</div>

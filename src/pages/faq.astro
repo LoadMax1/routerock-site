@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import faq from "../data/faq.json";
+const ids = faq.flatMap((section) => section.items.map((item) => item.id));
+const description = "Questions about getting started, the time clock, tickets, GPS, pricing, and construction hauling.";
+---
+<Base title="Dump truck ticketing and time clock FAQ | RouteRock" description={description} path="/faq.html" crumbs={[{name:"Home",path:"/"},{name:"FAQ",path:"/faq.html"}]} faqIds={ids} faqSchemaOnly={true}>
+  <section class="band band-white page-intro">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>FAQ</li></ol></nav>
+      <h1>Frequently asked questions</h1>
+      <p class="answer">Questions about getting started, the time clock, tickets, GPS, pricing, and construction hauling. RouteRock is in early access for dump-truck fleets in all 50 states. Book a demo to walk through what is available now.</p>
+      <nav class="faq-jump" aria-label="FAQ sections">
+        {faq.map((section) => <a href={`#${section.id}`}>{section.title}</a>)}
+      </nav>
+    </div>
+  </section>
+  {faq.map((section) => (
+    <section class="band band-paper" id={section.id} aria-labelledby={`${section.id}-heading`}>
+      <div class="wrap">
+        <h2 id={`${section.id}-heading`}>{section.title}</h2>
+        <div class="faq">
+          {section.items.map((item) => (
+            <details id={item.id}>
+              <summary>{item.q}</summary>
+              <div class="faq-panel" set:html={item.a} />
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>

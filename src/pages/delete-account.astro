@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import html from "../legal/delete-account.html?raw";
+---
+<Base
+  title="Delete account · RouteRock"
+  description="How to request deletion of a RouteRock account and the data that goes with it."
+  path="/delete-account.html"
+  crumbs={[{ name: "Home", path: "/" }, { name: "Delete account", path: "/delete-account.html" }]}
+>
+  <div class="prose" set:html={html} />
+</Base>

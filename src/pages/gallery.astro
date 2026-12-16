@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import Picture from "../components/Picture.astro";
+const description = "Field photographs used on the RouteRock site: dump trucks on a haul road, a quarry floor, and an articulated truck, plus hands holding a phone.";
+---
+<Base title="Gallery | RouteRock" description={description} path="/gallery.html" image="/assets/og/home.jpg" imageAlt="RouteRock logo beside a red tri-axle dump truck" crumbs={[{name:"Home",path:"/"},{name:"Gallery",path:"/gallery.html"}]}>
+  <section class="band band-white page-intro">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>Gallery</li></ol></nav>
+      <h1>Gallery</h1>
+      <p class="answer">These are the field photographs on this site. They show dump trucks at work. Faces, license plates, and company lettering are kept out of the crop.</p>
+      <div class="gallery">
+        <figure>
+          <Picture base="/assets/photos/haul-road-dump" widths={[640, 960, 1400, 2000]} width="2000" height="1220" sizes="(min-width: 800px) 60vw, 100vw" alt="A red tri-axle dump truck on a highway construction grade" loading="eager" />
+        </figure>
+        <figure>
+          <Picture base="/assets/photos/quarry-dump" widths={[640, 960, 1400]} width="1600" height="981" sizes="(min-width: 800px) 30vw, 100vw" alt="A dump truck on a quarry floor" />
+        </figure>
+        <figure>
+          <Picture base="/assets/photos/articulated-dump" widths={[640, 960, 1100]} width="1100" height="773" sizes="(min-width: 800px) 30vw, 100vw" alt="An articulated dump truck at work, with window lettering out of frame" />
+        </figure>
+        <figure>
+          <Picture base="/assets/photos/hands-phone" widths={[640, 960, 1200]} width="1200" height="765" sizes="100vw" alt="A person's hands holding a phone with a blank screen" />
+        </figure>
+      </div>
+    </div>
+  </section>
+</Base>

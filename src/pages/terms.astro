@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import html from "../legal/terms.html?raw";
+---
+<Base
+  title="Terms of Service · RouteRock"
+  description="Terms of service for the RouteRock app and site. Effective October 22, 2026. Subject to review."
+  path="/terms.html"
+  crumbs={[{ name: "Home", path: "/" }, { name: "Terms", path: "/terms.html" }]}
+>
+  <div class="prose" set:html={html} />
+</Base>

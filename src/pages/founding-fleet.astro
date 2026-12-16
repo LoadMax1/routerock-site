@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import Picture from "../components/Picture.astro";
+const description = "The first 10 fleets on a paid plan get 25% off Core for 12 months, locked for 24 months. On monthly billing, Core is $11.25 per truck. It does not stack with the annual discount.";
+---
+<Base title="Founding fleet offer | RouteRock" description={description} path="/founding-fleet.html" image="/assets/og/pricing.jpg" imageAlt="RouteRock logo beside an articulated dump truck" crumbs={[{name:"Home",path:"/"},{name:"Founding fleet",path:"/founding-fleet.html"}]} faqIds={["what-is-the-founding-fleet-offer","how-much-does-routerock-cost","how-much-do-i-save-by-paying-annually"]}>
+  <section class="band band-white page-intro">
+    <div class="wrap split">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>Founding fleet</li></ol></nav>
+        <p class="kicker">Core</p>
+        <h1>Founding fleet offer</h1>
+        <p class="answer">The first 10 fleets on a paid plan get 25% off for 12 months, with that discounted price locked for 24 months. On monthly billing, Core is $11.25 per truck per month. The founding offer does not combine with the 20% annual discount.</p>
+        <p>Core's published price is $15 per truck per month, or $12 per truck per month billed annually. <a href="/pricing.html#core">Full plan details</a>.</p>
+        <p><a class="button" href="/contact.html#demo">Book a demo</a></p>
+      </div>
+      <figure>
+        <Picture base="/assets/photos/articulated-dump" widths={[640, 960, 1100]} width="1100" height="773" sizes="(min-width: 860px) 460px, 100vw" alt="An articulated dump truck at work, with window lettering out of frame" />
+      </figure>
+    </div>
+  </section>
+</Base>

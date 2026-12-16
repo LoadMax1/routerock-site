@@ -1,0 +1,153 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Cta from "../components/Cta.astro";
+import faqData from "../data/faq.json";
+import {
+  SITE,
+  organization,
+  software,
+  breadcrumbs,
+  faqPage,
+  serviceNode,
+  type Crumb,
+} from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  crumbs?: Crumb[];
+  image?: string;
+  imageAlt?: string;
+  noindex?: boolean;
+  faqIds?: string[];
+  faqSchemaOnly?: boolean;
+  serviceName?: string;
+  serviceDescription?: string;
+  extra?: Record<string, unknown>[];
+  preload?: string;
+  showCta?: boolean;
+  ctaHref?: string;
+  ctaText?: string;
+}
+
+const {
+  title,
+  description,
+  path,
+  crumbs = [{ name: "Home", path: "/" }],
+  image = "/assets/og/default.jpg",
+  imageAlt = "RouteRock wordmark on a navy field, with a dump truck photograph",
+  noindex = false,
+  faqIds = [],
+  faqSchemaOnly = false,
+  serviceName,
+  serviceDescription,
+  extra = [],
+  preload,
+  showCta = true,
+  ctaHref = "/contact.html#demo",
+  ctaText = "About 15 minutes. The driver flow, then what the company can see today.",
+} = Astro.props;
+
+const allFaqs = faqData.flatMap((section) => section.items);
+const faqs = faqIds
+  .map((id) => allFaqs.find((item) => item.id === id))
+  .filter((item): item is (typeof allFaqs)[number] => Boolean(item));
+
+const canonical = path === "/" ? `${SITE}/` : `${SITE}${path}`;
+const imageUrl = image.startsWith("http") ? image : `${SITE}${image}`;
+const graph: Record<string, unknown>[] = [
+  organization(),
+  software(),
+  breadcrumbs(crumbs, path),
+];
+if (serviceName && serviceDescription) {
+  graph.push(serviceNode(serviceName, serviceDescription, path));
+}
+if (faqs.length) graph.push(faqPage(faqs, path));
+graph.push(...extra);
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RouteRock" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <meta name="theme-color" content="#1F2A44" />
+    <link rel="icon" href="/assets/brand/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/assets/fonts/montserrat-800.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/source-serif-4-400.woff2" as="font" type="font/woff2" crossorigin />
+    {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <Header />
+    <main id="content">
+      <slot />
+      {faqs.length > 0 && !faqSchemaOnly && (
+        <section class="band band-paper" aria-labelledby="page-faq">
+          <div class="wrap">
+            <h2 id="page-faq">Questions</h2>
+            <div class="faq">
+              {faqs.map((item) => (
+                <details id={item.id}>
+                  <summary>{item.q}</summary>
+                  <div class="faq-panel" set:html={item.a} />
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </main>
+    {showCta && <Cta href={ctaHref} text={ctaText} />}
+    <Footer />
+    <a class="mobile-cta" href="/contact.html#demo">Book a demo</a>
+    <script src="/scripts/site.js" defer></script>
+    <script is:inline>
+      (function () {
+        var started = false;
+        function start() {
+          if (started) return;
+          started = true;
+          var script = document.createElement("script");
+          script.src = "/analytics.js";
+          script.defer = true;
+          document.body.appendChild(script);
+        }
+        ["pointerdown", "keydown", "scroll"].forEach(function (type) {
+          window.addEventListener(type, start, { once: true, passive: true });
+        });
+        window.addEventListener("load", function () {
+          window.setTimeout(start, 8000);
+        });
+      })();
+    </script>
+  </body>
+</html>

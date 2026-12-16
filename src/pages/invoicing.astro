@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import Screen from "../components/Screen.astro";
+const description = "RouteRock invoicing is in beta. Customer invoices are built from approved tickets, with a fuel surcharge stored on each invoice, for a small group of early-access fleets.";
+---
+<Base title="Dump truck invoicing from load tickets | RouteRock" description={description} path="/invoicing.html" image="/assets/og/pricing.jpg" imageAlt="RouteRock logo beside an articulated dump truck" crumbs={[{name:"Home",path:"/"},{name:"Features",path:"/features.html"},{name:"Invoicing",path:"/invoicing.html"}]} serviceName="Hauling invoicing" serviceDescription={description} faqIds={["can-routerock-create-invoices-or-export-payroll","what-about-the-pile-at-month-end","how-can-i-track-dump-truck-loads-with-routerock"]}>
+  <section class="band band-white page-intro">
+    <div class="wrap split">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/features.html">Features</a></li><li>Invoicing</li></ol></nav>
+        <p class="kicker">Beta</p>
+        <h1>An invoice drawn from the ticket.</h1>
+        <p class="answer">Customer invoices from approved tickets are in beta in the web portal, for a small group of early-access fleets. A fuel surcharge is stored on each invoice. This is not turned on for every fleet.</p>
+      </div>
+      <Screen id="06-missing-ticket-alert" alt="RouteRock missing-ticket alert for a haul that still needs a ticket photo" loading="eager" />
+    </div>
+  </section>
+  <section class="band band-paper" aria-labelledby="included">
+    <div class="wrap">
+      <h2 id="included">What's included</h2>
+      <ul>
+        <li>Invoices from approved tickets, in beta.</li>
+        <li>A fuel surcharge stored on each invoice.</li>
+        <li>Customer totals, a ticket-to-invoice tie-out, and an hours-to-pay tie-out, for the company account and office admins, in beta.</li>
+        <li>Driver payroll with pay periods, in beta, limited to the company account and office admins.</li>
+      </ul>
+      <p>Driver settlements and QuickBooks-style export are on the roadmap. Accounts receivable is on the roadmap. No launch date is listed.</p>
+      <p>The photo that feeds the invoice is a <a href="/digital-load-tickets.html">digital load ticket</a>. The path is Ticket, then Load, then Invoice. Prices are on <a href="/pricing.html">pricing</a>.</p>
+    </div>
+  </section>
+</Base>

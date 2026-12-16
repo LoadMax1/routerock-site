@@ -1,0 +1,240 @@
+---
+import Base from "../layouts/Base.astro";
+import Picture from "../components/Picture.astro";
+const title = "RouteRock — Dump Truck Hauling Software for Fleets";
+const description =
+  "RouteRock is construction hauling software for dump-truck fleets nationwide. Drivers clock in and photograph load tickets. Book a demo.";
+---
+
+<Base
+  title={title}
+  description={description}
+  path="/"
+  image="/assets/og/home.jpg"
+  imageAlt="RouteRock logo beside a red tri-axle dump truck on a highway grade"
+  preload="/assets/photos/haul-road-dump-960.webp"
+  crumbs={[{ name: "Home", path: "/" }]}
+>
+  <section class="hero">
+    <div class="hero-media slides-3">
+      <Picture
+        base="/assets/photos/haul-road-dump"
+        widths={[640, 960, 1400, 2000]}
+        width="2000"
+        height="1220"
+        sizes="100vw"
+        alt="A red tri-axle dump truck on a highway construction grade"
+        loading="eager"
+        fetchpriority="high"
+        class="hero-slide"
+      />
+      <Picture
+        base="/assets/photos/quarry-dump"
+        widths={[640, 960, 1400, 1600]}
+        width="1600"
+        height="981"
+        sizes="100vw"
+        alt="A dump truck on a quarry floor"
+        class="hero-slide"
+      />
+      <Picture
+        base="/assets/photos/articulated-dump"
+        widths={[640, 960, 1100]}
+        width="1100"
+        height="773"
+        sizes="100vw"
+        alt="An articulated dump truck at work, with window lettering out of frame"
+        class="hero-slide"
+      />
+    </div>
+    <div class="hero-copy">
+      <p class="kicker">Early access</p>
+      <h1>The ticket, the clock, and the haul on one record.</h1>
+      <p>Paper slips get lost. Hours get argued. The office still needs proof for the load.</p>
+      <div class="hero-actions">
+        <a class="button" href="/contact.html#demo">Book a demo</a>
+        <a class="quiet" href="/how-it-works.html">See how a haul gets on record</a>
+      </div>
+    </div>
+  </section>
+  <section class="band band-white">
+    <div class="wrap">
+      <p class="answer">
+        RouteRock is construction hauling software for dump-truck fleets nationwide, in all 50 states. Drivers clock in from the phone and photograph the load ticket. The company sees the clock, the ticket photo, and location from the shift. Book a demo. Support is email only, Monday–Friday, 7:00 AM–4:00 PM Eastern Time. We respond within 24 hours.
+      </p>
+    </div>
+  </section>
+
+  <section class="band band-paper" aria-labelledby="product">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="product">What the product holds today</h2>
+        <p>Available now is in the app. Beta is on for a small group of early-access fleets, or still in testing. The rest of the path is on the roadmap. No launch date is listed.</p>
+      </div>
+      <div class="mosaic">
+        <a class="shot shot-lead" href="/time-clock.html">
+          <figure>
+            <Picture base="/assets/photos/haul-road-dump" widths={[640, 960, 1400]} width="2000" height="1220" sizes="(min-width: 980px) 46vw, 100vw" alt="A red tri-axle dump truck on a highway construction grade" />
+          </figure>
+          <div>
+            <p class="tag">Available now</p>
+            <h3>Time clock</h3>
+            <p>Clock-in and clock-out fill in on their own. Drivers cannot edit them.</p>
+          </div>
+        </a>
+        <a class="shot" href="/digital-load-tickets.html">
+          <figure>
+            <Picture base="/assets/photos/quarry-dump" widths={[640, 960]} width="1600" height="981" sizes="(min-width: 980px) 24vw, 100vw" alt="A dump truck on a quarry floor" />
+          </figure>
+          <div>
+            <p class="tag">Available now</p>
+            <h3>Digital load tickets</h3>
+            <p>Photograph the dump or scale ticket, or pick one from the gallery, while on shift.</p>
+          </div>
+        </a>
+        <a class="shot" href="/driver-app.html">
+          <figure>
+            <Picture base="/assets/photos/hands-phone" widths={[640, 960]} width="1200" height="765" sizes="(min-width: 980px) 24vw, 100vw" alt="A person's hands holding a phone with a blank screen" />
+          </figure>
+          <div>
+            <p class="tag">Available now</p>
+            <h3>Driver app</h3>
+            <p>iPhone and Android during early access. Not a public store release.</p>
+          </div>
+        </a>
+        <a class="shot" href="/dispatch.html">
+          <figure>
+            <Picture base="/assets/photos/articulated-dump" widths={[640, 960]} width="1100" height="773" sizes="(min-width: 980px) 24vw, 100vw" alt="An articulated dump truck at work, with window lettering out of frame" />
+          </figure>
+          <div>
+            <p class="tag">Beta</p>
+            <h3>Dispatch</h3>
+            <p>A board that assigns jobs and can send them to a sub-hauler. Arrival times are not included.</p>
+          </div>
+        </a>
+        <a class="shot" href="/invoicing.html">
+          <figure>
+            <img src="/assets/screens/06-missing-ticket-alert-780.webp" srcset="/assets/screens/06-missing-ticket-alert-390.webp 390w, /assets/screens/06-missing-ticket-alert-780.webp 780w" sizes="(min-width: 980px) 24vw, 100vw" width="390" height="845" alt="RouteRock missing-ticket alert for a haul that still needs a ticket photo" loading="lazy" decoding="async" />
+          </figure>
+          <div>
+            <p class="tag">Beta</p>
+            <h3>Invoicing</h3>
+            <p>Customer invoices from approved tickets, with a fuel surcharge on each invoice.</p>
+          </div>
+        </a>
+        <a class="shot" href="/ocr-ticket-reading.html" id="ocr-ticket-reading">
+          <figure>
+            <img src="/assets/screens/03-ticket-upload-780.webp" srcset="/assets/screens/03-ticket-upload-390.webp 390w, /assets/screens/03-ticket-upload-780.webp 780w" sizes="(min-width: 980px) 24vw, 100vw" width="390" height="845" alt="RouteRock dump truck ticket photo upload with a Submit Ticket button" loading="lazy" decoding="async" />
+          </figure>
+          <div>
+            <p class="tag">Beta</p>
+            <h3>OCR ticket reading</h3>
+            <p>Reads fields from an uploaded ticket photo. Part of Pro, which is not sold yet.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white reveal" aria-labelledby="why">
+    <div class="wrap why">
+      <div>
+        <p class="kicker">Why RouteRock</p>
+        <h2 id="why">The record should still be there when the truck gets back.</h2>
+      </div>
+      <dl>
+        <div>
+          <dt>Lost paper</dt>
+          <dd>A slip in the cab can get wet, torn, or left behind. The driver photographs the ticket. Submitted photos stay in a list, and a missing-ticket alert flags the haul that still needs one.</dd>
+        </div>
+        <div>
+          <dt>Argued hours</dt>
+          <dd>A handwritten time and a remembered start often do not match. Clock-in and clock-out fill in on their own. Drivers cannot edit them.</dd>
+        </div>
+        <div>
+          <dt>No shift location</dt>
+          <dd>GPS runs only while the driver is clocked in, then stops. The company sees that location. It is not an ELD, and it needs no in-cab hardware.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band band-paper reveal" aria-labelledby="flow">
+    <div class="wrap">
+      <h2 id="flow">Ticket, then load, then invoice</h2>
+      <div class="flow">
+        <article>
+          <span class="flow-index">01</span>
+          <span class="flow-name">Ticket</span>
+          <p>The driver photographs the dump or scale ticket on shift, or picks one from the gallery. <a href="/digital-load-tickets.html">Digital load tickets</a> are available now.</p>
+        </article>
+        <article>
+          <span class="flow-index">02</span>
+          <span class="flow-name">Load</span>
+          <p>The photo stays with that haul. Missing-ticket alerts flag a load that still needs one after the threshold.</p>
+        </article>
+        <article>
+          <span class="flow-index">03</span>
+          <span class="flow-name">Invoice</span>
+          <p>Customer invoices from approved tickets are in beta for a small group of early-access fleets, with a fuel surcharge stored on each invoice. <a href="/invoicing.html">Invoicing</a> is not on for every fleet yet.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white reveal" aria-labelledby="compare">
+    <div class="wrap">
+      <h2 id="compare">Paper, a spreadsheet, or a group text</h2>
+      <div class="table-scroll">
+        <table class="ledger">
+          <caption class="visually-hidden">How a haul record is kept on paper versus in RouteRock</caption>
+          <thead>
+            <tr>
+              <th scope="col">Haul record</th>
+              <th scope="col">Paper, sheets, and texts</th>
+              <th scope="col">RouteRock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Clock-in</th>
+              <td>Hours written on a ticket, a sheet, or a text.</td>
+              <td>Available now. Times fill in. Drivers cannot edit them.</td>
+            </tr>
+            <tr>
+              <th scope="row">Ticket</th>
+              <td>A paper slip that can be lost or damaged.</td>
+              <td>Available now. A photo from the camera or the gallery, while on shift.</td>
+            </tr>
+            <tr>
+              <th scope="row">Missing ticket</th>
+              <td>The gap shows up when someone looks for the slip.</td>
+              <td>Available now. An alert after the threshold.</td>
+            </tr>
+            <tr>
+              <th scope="row">On shift</th>
+              <td>Location is whatever someone calls in.</td>
+              <td>Available now on Core. GPS runs only during the shift and stops at clock-out.</td>
+            </tr>
+            <tr>
+              <th scope="row">No signal</th>
+              <td>A note kept until someone can type it in.</td>
+              <td>Available now. Clock events and GPS points queue. Ticket photos do not.</td>
+            </tr>
+            <tr>
+              <th scope="row">Dispatch</th>
+              <td>Jobs passed by text or a phone call.</td>
+              <td>Beta. A board can assign a job and send it to a sub-hauler. Arrival times are not included.</td>
+            </tr>
+            <tr>
+              <th scope="row">Invoice</th>
+              <td>Tickets and hours gathered before a bill goes out.</td>
+              <td>Beta. Invoices from approved tickets, with a fuel surcharge on each invoice.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Free includes the clock, tickets, history, missing-ticket alerts, and the portal. GPS is on Core. <a href="/pricing.html">See pricing</a> or <a href="/construction-hauling-software.html">construction hauling software</a>.</p>
+    </div>
+  </section>
+</Base>

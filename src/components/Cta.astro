@@ -1,0 +1,19 @@
+---
+interface Props {
+  href?: string;
+  text?: string;
+}
+const {
+  href = "/contact.html#demo",
+  text = "About 15 minutes. The driver flow, then what the company can see today.",
+} = Astro.props;
+---
+
+<section class="cta" aria-labelledby="demo-close">
+  <div class="wrap">
+    <p class="kicker">RouteRock</p>
+    <h2 id="demo-close">Book a demo</h2>
+    <p>{text}</p>
+    <p><a class="button" href={href}>Book a demo</a></p>
+  </div>
+</section>
