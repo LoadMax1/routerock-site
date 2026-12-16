@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import Screen from "../components/Screen.astro";
+const description = "A haul gets on record when the driver clocks in, photographs the ticket, and the company can see that clock, photo, and on-shift location.";
+---
+<Base title="How dump truck hauling software works | RouteRock" description={description} path="/how-it-works.html" image="/assets/og/home.jpg" imageAlt="RouteRock logo beside a red tri-axle dump truck" crumbs={[{name:"Home",path:"/"},{name:"How it works",path:"/how-it-works.html"}]} serviceName="Haul ticket tracking" serviceDescription={description} faqIds={["how-does-routerock-work","what-can-the-company-see","does-it-work-without-cell-signal","is-this-dump-truck-dispatch-software"]}>
+  <section class="band band-white page-intro">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>How it works</li></ol></nav>
+      <p class="kicker">Early access</p>
+      <h1>How a haul gets on record.</h1>
+      <p class="answer">The driver clocks in, photographs the ticket, and the company can see that record. Ticket details are on the <a href="/features.html">dump truck ticketing app</a>. The category page is <a href="/construction-hauling-software.html">construction hauling software</a>.</p>
+    </div>
+  </section>
+  <section class="band band-paper">
+    <div class="wrap flow">
+      <article>
+        <span class="flow-index">01</span>
+        <h2 class="flow-name">Clock</h2>
+        <p>The driver clocks in and the time fills in on its own. Drivers cannot edit it, and clock-out works the same way. GPS runs only while the driver is clocked in. <a href="/time-clock.html">Time clock</a>.</p>
+        <Screen id="01-clock-in" alt="RouteRock clock-in screen, off duty on Truck 12, with a Clock In button" />
+      </article>
+      <article>
+        <span class="flow-index">02</span>
+        <h2 class="flow-name">Photo</h2>
+        <p>The driver photographs the ticket, or picks one from the gallery, and can open it full screen. Submitted tickets stay in a list. <a href="/digital-load-tickets.html">Digital load tickets</a>.</p>
+        <Screen id="03-ticket-upload" alt="RouteRock dump truck ticket photo upload with a Submit Ticket button" />
+      </article>
+      <article>
+        <span class="flow-index">03</span>
+        <h2 class="flow-name">Sync</h2>
+        <p>If the phone is offline, clock events and GPS points stay in a queue and send when a connection is available. Ticket photos are not held in that queue. <a href="/driver-app.html">Driver app</a>.</p>
+        <Screen id="05-offline-queue" alt="RouteRock offline queue with 2 clock events waiting to sync" />
+      </article>
+    </div>
+  </section>
+  <section class="band band-white">
+    <div class="wrap">
+      <h2>What the company sees</h2>
+      <p>Office admins and dispatchers see clock times, ticket photos, and location from while the driver was on shift. Companies manage the truck roster and sub-haulers at <a href="https://app.routerockhub.com">app.routerockhub.com</a>.</p>
+      <p>A dispatch board that can send jobs to sub-haulers is in beta. A live fleet map is on the roadmap. Arrival times are not included. <a href="/dispatch.html">Dispatch</a> and <a href="/invoicing.html">invoicing</a> are labeled so they are not shown as available now.</p>
+    </div>
+  </section>
+</Base>

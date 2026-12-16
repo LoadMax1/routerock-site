@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base
+  title="Demo request sent | RouteRock"
+  description="The RouteRock demo request was sent to demo@routerockhub.com."
+  path="/demo-sent.html"
+  noindex={true}
+  crumbs={[{ name: "Home", path: "/" }, { name: "Demo request sent", path: "/demo-sent.html" }]}
+  ctaHref="/contact.html#demo"
+>
+  <section class="band band-white page-intro" id="demo-sent">
+    <div class="wrap">
+      <p class="kicker">About 15 minutes</p>
+      <h1>Book a demo</h1>
+      <p class="form-status">Request sent. It went to demo@routerockhub.com. We'll use the email you entered to set up the demo.</p>
+      <p>Or email <a href="mailto:demo@routerockhub.com">demo@routerockhub.com</a>.</p>
+    </div>
+  </section>
+</Base>

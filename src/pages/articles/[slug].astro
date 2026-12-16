@@ -1,0 +1,75 @@
+---
+import Base from "../../layouts/Base.astro";
+import { articles } from "../../data/articles";
+import { faqPage } from "../../data/site";
+
+export function getStaticPaths() {
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const path = `/articles/${article.slug}.html`;
+const articleLd = {
+  "@type": "Article",
+  "@id": `https://routerockhub.com${path}#article`,
+  headline: article.h1,
+  description: article.description,
+  datePublished: article.date,
+  dateModified: "2026-12-16",
+  mainEntityOfPage: `https://routerockhub.com${path}`,
+  author: { "@id": "https://routerockhub.com/#organization" },
+  publisher: { "@id": "https://routerockhub.com/#organization" },
+};
+const demoFaq = faqPage(
+  [
+    {
+      q: "See this workflow in a demo",
+      a: "A demo is about 15 minutes. It covers the driver flow and what the company can see today.",
+    },
+  ],
+  path
+);
+---
+
+<Base
+  title={article.title}
+  description={article.description}
+  path={path}
+  image="/assets/og/home.jpg"
+  imageAlt="RouteRock logo beside a red tri-axle dump truck"
+  crumbs={[{ name: "Home", path: "/" }, { name: "Articles", path: "/articles/" }, { name: article.h1, path }]}
+  extra={[articleLd, demoFaq]}
+>
+  <article class="band band-white page-intro">
+    <div class="wrap prose">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/articles/">Articles</a></li>
+          <li>{article.h1}</li>
+        </ol>
+      </nav>
+      <p class="kicker">{article.kicker}</p>
+      <h1>{article.h1}</h1>
+      <p><time datetime={article.date}>October 22, 2026</time></p>
+      <p class="answer">{article.lede}</p>
+      {article.sections.map((section) => (
+        <section>
+          <h2 id={section.id}>{section.heading}</h2>
+          {section.paragraphs.map((paragraph) => <p set:html={paragraph} />)}
+        </section>
+      ))}
+      <h2 id="see-this-workflow-in-a-demo">See this workflow in a demo</h2>
+      <p>A demo is about 15 minutes. It covers the driver flow and what the company can see today. <a href="/contact.html#demo">Book a demo</a>.</p>
+      <h2>Related guides</h2>
+      <ul>
+        {article.related.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </article>
+</Base>

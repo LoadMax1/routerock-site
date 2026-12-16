@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import Screen from "../components/Screen.astro";
+const description = "The RouteRock driver app runs on iPhone and Android during early access. Drivers clock in, photograph tickets, and queue clock events when the pit has no signal.";
+---
+<Base title="Driver app for dump truck fleets | RouteRock" description={description} path="/driver-app.html" image="/assets/og/features.jpg" imageAlt="RouteRock logo beside a dump truck on a quarry floor" crumbs={[{name:"Home",path:"/"},{name:"Features",path:"/features.html"},{name:"Driver app",path:"/driver-app.html"}]} serviceName="Driver app" serviceDescription={description} faqIds={["which-phones-does-it-support","does-it-work-without-cell-signal","does-the-ticket-photo-wait-offline-too","what-can-the-company-see"]}>
+  <section class="band band-white page-intro">
+    <div class="wrap split">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/features.html">Features</a></li><li>Driver app</li></ol></nav>
+        <p class="kicker">Available now</p>
+        <h1>The driver's phone is the cab record.</h1>
+        <p class="answer">RouteRock runs on iPhone and Android during early access. It is not a public App Store or Google Play release. Drivers clock in, photograph the ticket, and keep clock events on the phone when the job site has no signal.</p>
+      </div>
+      <Screen id="02-clocked-in" alt="RouteRock trucking time clock after clock-in, with the shift timer running on Truck 12" loading="eager" />
+    </div>
+  </section>
+  <section class="band band-paper" aria-labelledby="included">
+    <div class="wrap split">
+      <div>
+        <h2 id="included">What's included</h2>
+        <ul>
+          <li>Clock in and out. Times fill in. Drivers cannot edit them.</li>
+          <li>Photograph a ticket or pick one from the gallery, and open it full screen.</li>
+          <li>Submitted ticket history and missing-ticket alerts.</li>
+          <li>GPS only while clocked in. It stops at clock-out. GPS is on Core, not Free.</li>
+          <li>Offline queue for clock events and GPS points. Ticket photos are not queued.</li>
+        </ul>
+        <p>On the roadmap for the app: automatic yard clock-in, an offline ticket photo queue, a missed-ticket photo for a finished shift, password reset in the app, and a sub-hauler dispatch inbox. No launch date is listed.</p>
+        <p>The office side is the <a href="/how-it-works.html">company view</a> and the portal at <a href="https://app.routerockhub.com">app.routerockhub.com</a>. Read <a href="/articles/tickets-when-the-job-site-has-no-signal.html">tickets when the job site has no signal</a>.</p>
+      </div>
+      <Screen id="05-offline-queue" alt="RouteRock offline queue with 2 clock events waiting to sync" />
+    </div>
+  </section>
+</Base>

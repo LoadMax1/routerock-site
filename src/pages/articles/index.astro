@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import { articles } from "../../data/articles";
+const description = "RouteRock guides on lost paper dump tickets, paper versus digital ticketing, driver hour disputes, and job sites with no cell signal.";
+---
+<Base title="Dump truck ticket and time tracking articles | RouteRock" description={description} path="/articles/" crumbs={[{name:"Home",path:"/"},{name:"Articles",path:"/articles/"}]}>
+  <section class="band band-white page-intro">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>Articles</li></ol></nav>
+      <h1>Dump truck hauling articles</h1>
+      <p class="answer">Four guides on the records a dump-truck fleet actually loses: the paper ticket, the clock time, and the pit with no signal. Each one stays inside what RouteRock does today.</p>
+      <div class="stack">
+        {articles.map((article) => (
+          <article>
+            <p class="kicker"><time datetime={article.date}>October 22, 2026</time></p>
+            <h2><a href={`/articles/${article.slug}.html`}>{article.h1}</a></h2>
+            <p>{article.lede}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

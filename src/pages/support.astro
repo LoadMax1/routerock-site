@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import html from "../legal/support.html?raw";
+import { faqPage } from "../data/site";
+
+const supportFaq = faqPage(
+  [
+    {
+      q: "How do I report a problem with RouteRock?",
+      a: "Email support@routerockhub.com. Include the company name, the driver or the truck, what happened, the time it happened, and screenshots if you have them.",
+    },
+    {
+      q: "What are the support hours?",
+      a: "Monday–Friday, 7:00 AM–4:00 PM Eastern Time. We respond within 24 hours.",
+    },
+    {
+      q: "What is the response time?",
+      a: "We respond within 24 hours.",
+    },
+    {
+      q: "How do I check RouteRock service status?",
+      a: "The Current status note on this page is updated by hand and shows the date it was last updated. It is not a live uptime feed.",
+    },
+    {
+      q: "Does the RouteRock app work offline?",
+      a: "Clock events and GPS points queue on the phone and send when a connection is available.",
+    },
+    {
+      q: "How do I book a RouteRock demo?",
+      a: "Book a demo on the contact page. A demo is about 15 minutes and covers the driver flow and what the company can see.",
+    },
+    {
+      q: "How do I delete a RouteRock account?",
+      a: "From the account email, write to support@routerockhub.com with the subject line Delete my RouteRock account. Deletion is completed within 30 days.",
+    },
+  ],
+  "/support.html"
+);
+---
+<Base
+  title="Status and support for dump-truck fleets · RouteRock"
+  description="Hand-updated RouteRock status, support hours Monday through Friday 7:00 AM to 4:00 PM Eastern Time, and email support@routerockhub.com. We respond within 24 hours."
+  path="/support.html"
+  crumbs={[{ name: "Home", path: "/" }, { name: "Status and support", path: "/support.html" }]}
+  extra={[supportFaq]}
+>
+  <div class="prose" set:html={html} />
+</Base>

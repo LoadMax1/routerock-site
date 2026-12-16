@@ -1,0 +1,398 @@
+[
+  {
+    "id": "getting-started",
+    "title": "Getting started",
+    "items": [
+      {
+        "id": "how-do-i-book-a-demo",
+        "q": "How do I book a demo?",
+        "a": "<p>A demo is about 15 minutes. It covers the driver flow and what the company can see today, including what is available now, what is in beta, and what is on the roadmap. Book a demo.</p>"
+      },
+      {
+        "id": "how-do-i-get-started",
+        "q": "How do I get started?",
+        "a": "<p><a href=\"/contact.html#demo\">Book a demo</a>. A demo is about 15 minutes. It covers the driver flow, what the company can see today, and which features are on the roadmap. The request goes to <a href=\"mailto:demo@routerockhub.com\">demo@routerockhub.com</a>.</p>"
+      },
+      {
+        "id": "how-does-routerock-work",
+        "q": "How does RouteRock work?",
+        "a": "<p>The driver clocks in. Clock-in and clock-out times fill in on their own, and drivers cannot edit them. The driver photographs the ticket, or picks one from the gallery, while on shift. GPS runs only while the driver is clocked in and stops at clock-out. Office admins and dispatchers see clock times, ticket photos, and location from while the driver was on shift. Clock events and GPS points stay in an offline queue and sync when a connection is available. Ticket photos are not queued offline. The shift order is on <a href=\"/how-it-works.html\">haul ticket tracking</a>.</p>"
+      },
+      {
+        "id": "is-routerock-construction-hauling-software",
+        "q": "Is RouteRock construction hauling software?",
+        "a": "<p>Yes. RouteRock is construction hauling software in early access for dump-truck fleets in all 50 states. Today it covers driver time tracking, digital load tickets, and GPS while the driver is clocked in. Dispatch, invoicing, and payroll are in beta with a small group of early-access fleets, so it does not yet cover the full path from dispatch through billing for every fleet.</p>"
+      },
+      {
+        "id": "see-this-workflow-in-a-demo",
+        "q": "See this workflow in a demo",
+        "a": "<p>A demo is about 15 minutes. It covers the driver flow and what the company can see today. Book a demo.</p>"
+      },
+      {
+        "id": "what-do-these-articles-cover",
+        "q": "What do these articles cover?",
+        "a": "<p>Lost or unreadable paper dump tickets, a paper ticket versus a photographed ticket, driver hour disputes, and a job site with no cell signal.</p>"
+      },
+      {
+        "id": "what-does-routerock-do-today",
+        "q": "What does RouteRock do today?",
+        "a": "<p>Available now: driver time tracking, digital load tickets, ticket history, missing-ticket alerts, GPS while clocked in, an offline queue for clock and GPS, company visibility, and a company portal for trucks and sub-haulers. Clock events and GPS points queue and sync when online. Ticket photos are not queued offline.</p>"
+      },
+      {
+        "id": "what-does-the-app-include",
+        "q": "What does the app include?",
+        "a": "<p>Available now: driver time tracking with auto-captured clock-in and clock-out times that drivers cannot edit; digital load tickets photographed or picked from the camera or gallery while on shift; submitted ticket photos the company and the driver can open full screen; missing-ticket alerts after the threshold; GPS only during the shift; an offline queue for clock events and GPS points; company visibility for office admins and dispatchers; and a company portal where companies manage trucks and sub-haulers at app.routerockhub.com. Ticket photos are not queued offline.</p>"
+      },
+      {
+        "id": "what-is-routerock",
+        "q": "What is RouteRock?",
+        "a": "<p>RouteRock is a mobile operations app for construction hauling companies, in early access. Drivers clock in and out with auto-captured times they cannot edit, photograph or pick a dump ticket while on shift, and open submitted ticket photos full screen. Missing-ticket alerts flag a haul that still needs a ticket photo. Clock events and GPS points wait in an offline queue and sync when online. Ticket photos are not queued offline. GPS runs only while a driver is clocked in. Office admins and dispatchers see clock times, ticket photos, and location from while the driver was on shift. Companies manage trucks and sub-haulers in the company portal at app.routerockhub.com. RouteRock runs on iPhone and Android during early access. It is not a public App Store or Google Play release.</p>"
+      },
+      {
+        "id": "what-is-construction-hauling-software",
+        "q": "What is construction hauling software?",
+        "a": "<p>Construction hauling software covers dump-truck work moving dirt, aggregate, and asphalt: load tickets, driver time, and what the company can see. The category often runs from dispatch through billing. RouteRock's early access covers tickets, time, and GPS while clocked in. <a href=\"/construction-hauling-software.html\">See construction hauling software</a>.</p>"
+      },
+      {
+        "id": "where-was-routerock-built",
+        "q": "Where was RouteRock built?",
+        "a": "<p>RouteRock was built inside a working dump-truck company. It works for dump-truck fleets in all 50 states.</p>"
+      },
+      {
+        "id": "where-was-this-dump-truck-ticketing-app-built",
+        "q": "Where was this dump truck ticketing app built?",
+        "a": "<p>RouteRock was built inside a working dump-truck company. It serves fleets in all 50 states.</p>"
+      },
+      {
+        "id": "which-phones-does-it-support",
+        "q": "Which phones does it support?",
+        "a": "<p>RouteRock runs on iPhone and Android during early access. It is not a public App Store or Google Play release.</p>"
+      },
+      {
+        "id": "who-is-construction-hauling-software-for",
+        "q": "Who is construction hauling software for?",
+        "a": "<p>Dispatchers, office admins, and drivers at dump-truck fleets. RouteRock is for fleets in all 50 states and is in early access.</p>"
+      },
+      {
+        "id": "who-is-it-for",
+        "q": "Who is it for?",
+        "a": "<p>Office admins and dispatchers at dump-truck companies, and the drivers who work for them. RouteRock is for fleets in all 50 states. It was built inside a working dump-truck company.</p>"
+      },
+      {
+        "id": "how-do-sub-haulers-fit-in-routerock",
+        "q": "How do sub-haulers fit in RouteRock?",
+        "a": "<p>Companies manage the truck roster and sub-haulers in the company portal at app.routerockhub.com. The portal is available now, including office admin access and password reset at sign-in. The company account or an office admin can also send a job to a sub-hauler's own RouteRock company, which accepts or declines in its portal. That dispatch step is in beta with a small group of early-access fleets. Driver payroll is in beta, and settlements are on the roadmap. No launch date is listed.</p>"
+      }
+    ]
+  },
+  {
+    "id": "drivers-and-time-clock",
+    "title": "Drivers and time clock",
+    "items": [
+      {
+        "id": "can-a-driver-change-a-clock-time",
+        "q": "Can a driver change a clock time?",
+        "a": "<p>No. Clock-in and clock-out times fill in on their own. Drivers cannot change them.</p>"
+      },
+      {
+        "id": "can-drivers-edit-their-clock-times",
+        "q": "Can drivers edit their clock times?",
+        "a": "<p>No. Clock-in and clock-out times fill in on their own. Drivers cannot change them.</p>"
+      },
+      {
+        "id": "does-routerock-need-gps-hardware-in-the-truck",
+        "q": "Does RouteRock need GPS hardware in the truck?",
+        "a": "<p>No. Location comes from the driver's phone while the driver is clocked in. GPS runs only during the shift and stops at clock-out.</p>"
+      },
+      {
+        "id": "is-routerock-a-time-clock-app-for-dump-truck-drivers",
+        "q": "Is RouteRock a time clock app for dump truck drivers?",
+        "a": "<p>Yes. RouteRock is a trucking time clock for dump truck drivers. Drivers clock in and out from their phone. Clock-in and clock-out times fill in on their own, and drivers cannot edit them. GPS runs only while the driver is clocked in. Clock events stay in an offline queue on the phone and sync when a connection is available. It is not an ELD or an hours-of-service log.</p>"
+      },
+      {
+        "id": "is-routerock-an-eld-or-hours-of-service-log",
+        "q": "Is RouteRock an ELD or hours-of-service log?",
+        "a": "<p>No. RouteRock is a trucking time clock and a dump truck ticket app. Clock-in and clock-out times fill in on their own, and drivers cannot edit them. It is not an ELD or an hours-of-service log.</p>"
+      },
+      {
+        "id": "is-routerock-an-eld-do-i-need-extra-hardware",
+        "q": "Is RouteRock an ELD? Do I need extra hardware?",
+        "a": "<p>RouteRock is not an ELD and does not do FMCSA electronic logging. It runs on the drivers' iPhone or Android phones, and GPS comes from the phone while the driver is clocked in. No in-cab hardware is included or required.</p>"
+      },
+      {
+        "id": "what-are-the-biggest-challenges-dump-truck-fleets-face",
+        "q": "What are the biggest challenges dump truck fleets face?",
+        "a": "<p>Dump truck fleets often lose paper tickets, chase those slips after the shift, dispute driver hours, and have no record of where a truck was during the shift. RouteRock is in early access. Drivers photograph the ticket, clock times fill in and cannot be edited, missing-ticket alerts flag a haul that still needs a photo, and GPS runs only while the driver is clocked in. Dispatch and invoicing are in beta with a small group of early-access fleets. Arrival times are not included. No launch date is listed.</p>"
+      },
+      {
+        "id": "what-does-the-app-record",
+        "q": "What does the app record?",
+        "a": "<p>Clock-in and clock-out times fill in on their own. Drivers cannot change them. The company can see those clock times, the ticket photo, and GPS collected only while the driver was clocked in.</p>"
+      },
+      {
+        "id": "why-do-driver-hours-get-argued",
+        "q": "Why do driver hours get argued?",
+        "a": "<p>A handwritten time and a recalled start time often do not match. There is no locked clock-in that both sides can use.</p>"
+      }
+    ]
+  },
+  {
+    "id": "tickets",
+    "title": "Tickets",
+    "items": [
+      {
+        "id": "can-drivers-upload-a-ticket-from-the-phone-s-photo-gallery",
+        "q": "Can drivers upload a ticket from the phone's photo gallery?",
+        "a": "<p>Yes. The driver can photograph a dump ticket or pick one from the gallery while on shift.</p>"
+      },
+      {
+        "id": "does-routerock-read-scale-ticket-numbers-and-tonnage",
+        "q": "Does RouteRock read scale ticket numbers and tonnage?",
+        "a": "<p>Not today. The driver photographs the ticket, or picks one from the gallery. Ticket OCR, which reads fields from an uploaded ticket photo, is Beta.</p>"
+      },
+      {
+        "id": "does-digital-ticketing-mean-dispatch",
+        "q": "Does digital ticketing mean dispatch?",
+        "a": "<p>Not for every fleet yet. A dispatch board, invoicing, and driver payroll are in beta with a small group of early-access fleets. A live fleet map, accounts receivable, settlements, and operations reporting are on the roadmap. Arrival times are not included.</p>"
+      },
+      {
+        "id": "how-can-i-track-dump-truck-loads-with-routerock",
+        "q": "How can I track dump truck loads with RouteRock?",
+        "a": "<p>Submitted ticket photos stay in a list. The company and the driver can open a photo full screen, and missing-ticket alerts flag a haul that still needs a photo. A dispatch board is in beta with a small group of early-access fleets. A live map, geofencing and route history, and profit and operations reporting are on the roadmap. Arrival times are not included. No launch date is listed.</p>"
+      },
+      {
+        "id": "how-do-haulers-stop-losing-paper-tickets",
+        "q": "How do haulers stop losing paper tickets?",
+        "a": "<p>The driver photographs the ticket and can open it full screen. Submitted tickets stay in a list, and missing ticket alerts flag a haul that still needs a photo.</p>"
+      },
+      {
+        "id": "how-do-tickets-work",
+        "q": "How do tickets work?",
+        "a": "<p>The driver photographs the ticket, or picks one from the camera or gallery, while on shift and can open it full screen. Submitted tickets stay in a list, and missing-ticket alerts flag a haul that still needs a photo after the threshold.</p>"
+      },
+      {
+        "id": "how-does-the-driver-capture-the-ticket-photo",
+        "q": "How does the driver capture the ticket photo?",
+        "a": "<p>The driver photographs the ticket, or picks one from the gallery, and can open it full screen. Submitted tickets stay in a list, and missing-ticket alerts flag a haul that still needs a photo.</p>"
+      },
+      {
+        "id": "what-about-the-pile-at-month-end",
+        "q": "What about the pile at month end?",
+        "a": "<p>Reconciling missing tickets at month end is the same gap, deferred. The submitted list and the missing-ticket alerts show which hauls still need a photo. Invoicing and a ticket-to-invoice tie-out are in beta with a small group of early-access fleets. Accounts receivable is on the roadmap.</p>"
+      },
+      {
+        "id": "what-does-a-photo-change",
+        "q": "What does a photo change?",
+        "a": "<p>The driver photographs the scale ticket and can open it full screen. Submitted tickets stay in a list, and missing ticket alerts flag a haul that still needs a photo. The company can see the photo.</p>"
+      },
+      {
+        "id": "what-goes-wrong-with-a-paper-ticket",
+        "q": "What goes wrong with a paper ticket?",
+        "a": "<p>A paper ticket gets lost, wet, or damaged. It does not record when the driver clocked in. At month end, teams still hunt for missing paper slips.</p>"
+      },
+      {
+        "id": "what-is-a-digital-ticket-in-routerock",
+        "q": "What is a digital ticket in RouteRock?",
+        "a": "<p>The driver photographs the ticket and can open it full screen. Clock-in and clock-out times fill in on their own, and drivers cannot edit them. Submitted tickets stay in a list, and missing ticket alerts flag a haul that still needs a photo.</p>"
+      },
+      {
+        "id": "what-is-an-electronic-dump-truck-ticket-e-ticket",
+        "q": "What is an electronic dump truck ticket (e-ticket)?",
+        "a": "<p>An electronic dump truck ticket (e-ticket) is a digital record of a dump or scale ticket for a haul. In RouteRock today, drivers photograph the paper or scale ticket from the camera, or pick one from the gallery, while on shift. The company sees submitted ticket photos, and missing-ticket alerts flag a haul that still needs a photo. Ticket photos are not queued offline. Ticket OCR, which reads fields from an uploaded ticket photo, is Beta.</p>"
+      },
+      {
+        "id": "what-is-in-the-dump-truck-ticketing-app",
+        "q": "What is in the dump truck ticketing app?",
+        "a": "<p>Driver time tracking: clock in and out with auto-captured times. Drivers cannot edit them. Digital load tickets: photograph or pick a dump ticket or scale ticket from the camera or gallery while on shift. Ticket history: the company and the driver see submitted ticket photos and can open them full screen. GPS while clocked in: location runs only during the shift and stops at clock-out. Offline queue for clock and GPS: clock events and GPS points queue and sync when online. Ticket photos are not queued offline. Missing-ticket alerts flag a haul that still needs a ticket photo after the threshold. Company visibility: office admins and dispatchers see clock times, ticket photos, and location from while the driver was on shift. Companies manage the truck roster and sub-haulers at app.routerockhub.com. A connection is required to submit a ticket photo.</p>"
+      },
+      {
+        "id": "how-does-routerock-track-dump-truck-tickets",
+        "q": "How does RouteRock track dump truck tickets?",
+        "a": "<p>RouteRock is a dump truck ticket app. The driver photographs the ticket and can open it full screen, and the company can see that photo. This site does not rank or score other apps.</p>"
+      },
+      {
+        "id": "when-does-a-missing-ticket-get-an-alert",
+        "q": "When does a missing ticket get an alert?",
+        "a": "<p>Missing-ticket alerts flag a haul that still needs a ticket photo after the threshold. The company can see which loads are missing one.</p>"
+      },
+      {
+        "id": "where-are-submitted-tickets-listed",
+        "q": "Where are submitted tickets listed?",
+        "a": "<p>Submitted ticket photos stay in a list. The company and the driver can open a photo full screen.</p>"
+      },
+      {
+        "id": "where-do-paper-dump-tickets-go",
+        "q": "Where do paper dump tickets go?",
+        "a": "<p>They sit in a cupholder, a door pocket, or on the dash. Rain makes them wet. A damaged slip is hard to read. Once it is gone, the haul has no verifiable record.</p>"
+      }
+    ]
+  },
+  {
+    "id": "gps-and-privacy",
+    "title": "GPS and privacy",
+    "items": [
+      {
+        "id": "does-gps-keep-running-with-no-signal",
+        "q": "Does GPS keep running with no signal?",
+        "a": "<p>GPS runs only while the driver is clocked in, in the foreground and in the background. Those GPS points can wait in the offline queue. A live fleet map is on the roadmap. It is not how the app shows location today.</p>"
+      },
+      {
+        "id": "does-routerock-work-without-cell-signal",
+        "q": "Does RouteRock work without cell signal?",
+        "a": "<p>Clock events and GPS points queue on the phone and sync when a connection is available. Ticket photos are not queued offline. A connection is needed to send a ticket photo. Read <a href=\"/articles/tickets-when-the-job-site-has-no-signal.html\">running tickets when the job site has no signal</a>.</p>"
+      },
+      {
+        "id": "does-it-work-without-cell-signal",
+        "q": "Does it work without cell signal?",
+        "a": "<p>Clock events and GPS points stay in an offline queue on the phone and send when a connection is available. Ticket photos are not held in that queue.</p>"
+      },
+      {
+        "id": "does-the-ticket-photo-wait-offline-too",
+        "q": "Does the ticket photo wait offline too?",
+        "a": "<p>No. The offline queue is for clock events and GPS points. It does not hold ticket photos.</p>"
+      },
+      {
+        "id": "how-do-i-delete-an-account",
+        "q": "How do I delete an account?",
+        "a": "<p>Email <a href=\"mailto:support@routerockhub.com?subject=Delete%20my%20RouteRock%20account\">support@routerockhub.com</a> from the account email with the subject <strong>Delete my RouteRock account</strong>. We delete the account and its data within 30 days. The company may retain records it is legally required to keep. Steps are on the <a href=\"/delete-account.html\">Delete account</a> page.</p>"
+      },
+      {
+        "id": "what-can-the-company-see",
+        "q": "What can the company see?",
+        "a": "<p>Office admins and dispatchers see clock times, ticket photos, and location from while the driver was on shift. Companies manage the truck roster and sub-haulers at app.routerockhub.com.</p>"
+      },
+      {
+        "id": "what-does-the-offline-queue-do",
+        "q": "What does the offline queue do?",
+        "a": "<p>Clock events and GPS points stay in an offline queue on the phone and send when a connection is available. Ticket photos are not held in that queue.</p>"
+      },
+      {
+        "id": "what-happens-when-the-pit-has-no-signal",
+        "q": "What happens when the pit has no signal?",
+        "a": "<p>Pits and haul roads often have little or no cellular coverage. Clock events and GPS points stay in an offline queue on the phone and send when a connection is available.</p>"
+      },
+      {
+        "id": "when-does-gps-run",
+        "q": "When does GPS run?",
+        "a": "<p>GPS runs only while the driver is clocked in, in the foreground and in the background. The company can see that location.</p>"
+      },
+      {
+        "id": "when-does-location-tracking-run",
+        "q": "When does location tracking run?",
+        "a": "<p>GPS runs only while the driver is clocked in, in the foreground and in the background. It is stored in our Supabase database and is visible to the driver\u2019s company. Read the <a href=\"/privacy.html\">privacy policy</a> for the full account of what the app collects.</p>"
+      },
+      {
+        "id": "where-are-settings-and-feedback",
+        "q": "Where are settings and feedback?",
+        "a": "<p>Both are in the app. Feedback is sent from inside RouteRock.</p>"
+      },
+      {
+        "id": "who-do-i-contact-about-privacy",
+        "q": "Who do I contact about privacy?",
+        "a": "<p>Email <a href=\"mailto:support@routerockhub.com\">support@routerockhub.com</a>. The policy is on the <a href=\"/privacy.html\">Privacy</a> page.</p>"
+      },
+      {
+        "id": "who-sees-the-data",
+        "q": "Who sees the data?",
+        "a": "<p>The driver's company can see clock times, ticket photos, and precise location collected while the driver was clocked in.</p>"
+      }
+    ]
+  },
+  {
+    "id": "pricing",
+    "title": "Pricing",
+    "items": [
+      {
+        "id": "are-the-pro-features-available-today",
+        "q": "Are the Pro features available today?",
+        "a": "<p>Not yet. Pro is Coming soon and is not sold. Ticket reading (OCR) is Beta, and the dispatch board is in beta with a small group of early-access fleets. Driver settlements and QuickBooks-style export are on the roadmap. No launch date is listed. Everything available now is included in Core.</p>"
+      },
+      {
+        "id": "are-there-setup-fees-contracts-or-per-user-charges",
+        "q": "Are there setup fees, contracts, or per-user charges?",
+        "a": "<p>No. There is no setup fee and no contract. Core and Pro include unlimited users, so office admins, dispatchers, office staff, and drivers do not add cost. The price is set by the number of registered trucks.</p>"
+      },
+      {
+        "id": "how-is-a-fleet-with-26-or-more-trucks-priced",
+        "q": "How is a fleet with 26 or more trucks priced?",
+        "a": "<p>Fleets with 26 or more trucks are priced by quote on the Fleet plan. <a href=\"/contact.html#demo\">Book a demo</a> to get a Fleet quote.</p>"
+      },
+      {
+        "id": "how-much-do-i-save-by-paying-annually",
+        "q": "How much do I save by paying annually?",
+        "a": "<p>Annual billing is 20% off the monthly price: Core is $12 per truck per month and Pro is $20 per truck per month when billed annually.</p>"
+      },
+      {
+        "id": "how-much-does-routerock-cost",
+        "q": "How much does RouteRock cost?",
+        "a": "<p>RouteRock is priced per registered truck per month. Free covers 1 truck and 1 driver. Core is $15 per truck per month, or $12 per truck per month billed annually. Pro is $25 per truck per month, or $20 per truck per month billed annually. Fleets with 26 or more trucks get a Fleet quote. Prices are in US dollars.</p>"
+      },
+      {
+        "id": "is-there-a-free-plan",
+        "q": "Is there a free plan?",
+        "a": "<p>Yes. The Free plan covers 1 truck and 1 driver. It includes the time clock, ticket photos, ticket history, missing-ticket alerts, an offline queue for clock events, and the company portal for trucks and sub-haulers. GPS is not included on Free.</p>"
+      },
+      {
+        "id": "what-counts-as-a-truck",
+        "q": "What counts as a truck?",
+        "a": "<p>A registered truck is a truck on your company's truck roster in the RouteRock company portal. Paid plans are billed for each registered truck.</p>"
+      },
+      {
+        "id": "what-is-included-in-core-today",
+        "q": "What is included in Core today?",
+        "a": "<p>Core includes everything available now: driver time tracking with clock times drivers cannot edit, digital load tickets, ticket history, missing-ticket alerts, GPS while clocked in, an offline queue for clock events and GPS points, company visibility, and the company portal for trucks and sub-haulers. See <a href=\"/features.html\">features</a>.</p>"
+      },
+      {
+        "id": "what-is-the-founding-fleet-offer",
+        "q": "What is the founding fleet offer?",
+        "a": "<p>The first 10 fleets to sign up for a paid plan get 25% off for their first 12 months, and that discounted price is locked for 24 months. On monthly billing that is $11.25 per truck per month for Core. The founding offer does not combine with the 20% annual discount.</p>"
+      }
+    ]
+  },
+  {
+    "id": "construction-hauling",
+    "title": "Construction hauling",
+    "items": [
+      {
+        "id": "can-routerock-create-invoices-or-export-payroll",
+        "q": "Can RouteRock create invoices or export payroll?",
+        "a": "<p>In beta. Customer invoices from approved tickets, with a fuel surcharge stored on each invoice, and driver payroll with pay periods are turned on for a small group of early-access fleets in the web portal. Payroll is limited to the company account and office admins. Driver settlements and QuickBooks-style export are on the roadmap. No launch date is listed.</p>"
+      },
+      {
+        "id": "is-routerock-dump-truck-dispatch-software",
+        "q": "Is RouteRock dump truck dispatch software?",
+        "a": "<p>Not for every fleet yet. A dispatch board with in-app sub-hauler dispatch, invoicing, driver payroll, and tie-out reports are in beta with a small group of early-access fleets, and ticket OCR is Beta. A live fleet map, geofencing and route history, accounts receivable, driver settlements, profit and operations reporting, and a notification center are on the roadmap. Arrival times are not included. Today the company sees the clock, the ticket photo, and location from while the driver was on shift.</p>"
+      },
+      {
+        "id": "is-that-a-dispatch-board",
+        "q": "Is that a dispatch board?",
+        "a": "<p>A dispatch board is in beta with a small group of early-access fleets. A live fleet map and live status on active hauls are on the roadmap. Arrival times are not included. Today the company sees the clock, the ticket photo, and location from while the driver was clocked in.</p>"
+      },
+      {
+        "id": "is-this-dump-truck-dispatch-software",
+        "q": "Is this dump truck dispatch software?",
+        "a": "<p>Not for every fleet yet. Today every company can see clock times, ticket photos, and location from while the driver was on shift. A dispatch board with in-app sub-hauler dispatch is in beta with a small group of early-access fleets. It does not include arrival times. See how a haul gets on record.</p>"
+      },
+      {
+        "id": "what-is-a-load-cycle-in-dump-truck-hauling",
+        "q": "What is a load cycle in dump truck hauling?",
+        "a": "<p>A load cycle in dump truck hauling is one trip that moves material. The truck loads, hauls, dumps, and returns for the next load. The cycle usually produces a ticket the office uses for the haul. In RouteRock today, the driver photographs that ticket, or picks one from the gallery, while on shift. Submitted ticket photos stay in a list, and missing-ticket alerts flag a haul that still needs a photo. Assigning the job for that cycle is part of dispatch, which is in beta with a small group of early-access fleets. Arrival times are not included. No launch date is listed.</p>"
+      },
+      {
+        "id": "what-is-coming-soon",
+        "q": "What is on the roadmap?",
+        "a": "<p>A live fleet map, geofencing and route history, accounts receivable, driver settlements, QuickBooks-style export, profit and operations reporting, a notification center, and app updates such as automatic yard clock-in and an offline ticket photo queue are on the roadmap. In beta: a dispatch board with sub-hauler dispatch, invoicing, driver payroll, and tie-out reports for a small group of early-access fleets, and ticket OCR is Beta. Arrival times are not included. No launch date is listed.</p>"
+      },
+      {
+        "id": "what-is-geofencing-in-dump-truck-hauling",
+        "q": "What is geofencing in dump truck hauling?",
+        "a": "<p>Geofencing in dump truck hauling is a boundary around a load site or a dump site. When a truck's location enters or leaves that boundary, the haul can be marked as on site or off site. Geofence load counts, site enter and exit near load and dump zones, and route history for past shifts are on the roadmap. No launch date is listed. GPS while clocked in is available now. Location runs only during the shift and stops at clock-out. Details are on the dump truck ticketing app page.</p>"
+      },
+      {
+        "id": "what-is-still-coming-soon",
+        "q": "What is still on the roadmap?",
+        "a": "<p>In beta: a dispatch board with sub-hauler dispatch, invoicing, driver payroll, and tie-out reports for a small group of early-access fleets, and ticket OCR is Beta. On the roadmap: a live fleet map, geofencing and route history, accounts receivable, driver settlements, profit and operations reporting, a notification center, and app updates such as automatic yard clock-in and an offline ticket photo queue. Arrival times are not included. Dispatch is not available to every fleet yet. No launch date is listed.</p>"
+      }
+    ]
+  }
+]

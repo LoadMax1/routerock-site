@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+const description = "RouteRock is construction hauling software in early access for dump-truck fleets in all 50 states. It was built inside a working dump-truck company. Support is email only.";
+---
+<Base title="About RouteRock | Dump truck hauling software" description={description} path="/about.html" image="/assets/og/default.jpg" imageAlt="RouteRock logo beside a red tri-axle dump truck" crumbs={[{name:"Home",path:"/"},{name:"About",path:"/about.html"}]} faqIds={["what-is-routerock","who-is-it-for","where-was-routerock-built","which-phones-does-it-support"]}>
+  <section class="band band-white page-intro">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>About</li></ol></nav>
+      <h1>Built inside a working dump-truck company.</h1>
+      <p class="answer">RouteRock is nationwide software for dump-truck fleets in all 50 states. It is in early access. There is no public office to visit. Support is email only at support@routerockhub.com, Monday–Friday, 7:00 AM–4:00 PM Eastern Time. We respond within 24 hours.</p>
+    </div>
+  </section>
+  <section class="band band-paper">
+    <div class="wrap why">
+      <div>
+        <h2>What it is for</h2>
+        <p>Fleets that lose paper tickets and dispute hours. Drivers clock in. The company keeps the ticket photo and the on-shift location. The product list is on <a href="/features.html">features</a>. The price is on <a href="/pricing.html">pricing</a>.</p>
+      </div>
+      <div>
+        <h2>How to reach us</h2>
+        <p>Book a demo at <a href="mailto:demo@routerockhub.com">demo@routerockhub.com</a>. A demo is about 15 minutes. For an account that is already running, use <a href="/support.html">status and support</a>.</p>
+        <p>RouteRock runs on iPhone and Android during early access. It is not a public App Store or Google Play release. It is not an ELD.</p>
+        <p>The same software is described for fleets across the country on <a href="/charlotte-nc.html">the nationwide page</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import Screen from "../components/Screen.astro";
+const description = "RouteRock ticket OCR reads fields from an uploaded ticket photo. It is Beta, part of Pro, and Pro is not sold yet. No launch date is listed.";
+---
+<Base title="OCR ticket reading for dump trucks | RouteRock" description={description} path="/ocr-ticket-reading.html" image="/assets/og/features.jpg" imageAlt="RouteRock logo beside a dump truck on a quarry floor" crumbs={[{name:"Home",path:"/"},{name:"Features",path:"/features.html"},{name:"OCR ticket reading",path:"/ocr-ticket-reading.html"}]} serviceName="OCR ticket reading" serviceDescription={description} faqIds={["does-routerock-read-scale-ticket-numbers-and-tonnage","are-the-pro-features-available-today","what-is-a-digital-ticket-in-routerock"]}>
+  <section class="band band-white page-intro">
+    <div class="wrap split">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/features.html">Features</a></li><li>OCR ticket reading</li></ol></nav>
+        <p class="kicker">Beta</p>
+        <h1>Read the ticket after the photo is in.</h1>
+        <p class="answer">Ticket OCR reads fields from an uploaded ticket photo. It is Beta. It is part of Pro. Pro is Coming soon and is not sold yet. No launch date is listed. It is not available on every fleet today.</p>
+      </div>
+      <Screen id="03-ticket-upload" alt="RouteRock dump truck ticket photo upload with a Submit Ticket button" loading="eager" />
+    </div>
+  </section>
+  <section class="band band-paper" aria-labelledby="included">
+    <div class="wrap">
+      <h2 id="included">What's included</h2>
+      <ul>
+        <li>Today, on every early-access fleet: the driver photographs the ticket or picks one from the gallery. The company keeps the photo. That part is available now on <a href="/digital-load-tickets.html">digital load tickets</a>.</li>
+        <li>Beta: OCR that reads fields from the uploaded photo, for review.</li>
+        <li>Not today for every fleet: reading scale ticket numbers and tonnage into fields.</li>
+      </ul>
+      <p>A ticket-to-invoice tie-out, which lines those loads up against the invoice, is in beta with a small group of early-access fleets. See <a href="/invoicing.html">invoicing</a> and <a href="/pricing.html#pro">Pro on the pricing page</a>.</p>
+    </div>
+  </section>
+</Base>

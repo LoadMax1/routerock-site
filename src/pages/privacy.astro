@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import html from "../legal/privacy.html?raw";
+---
+<Base
+  title="Privacy Policy · RouteRock"
+  description="Privacy policy for the RouteRock app and website, including the Google Analytics 4 and Microsoft Clarity disclosure."
+  path="/privacy.html"
+  crumbs={[{ name: "Home", path: "/" }, { name: "Privacy", path: "/privacy.html" }]}
+>
+  <div class="prose" set:html={html} />
+</Base>

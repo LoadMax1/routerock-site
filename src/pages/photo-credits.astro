@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+const description = "Photo credits for the field photographs on the RouteRock site. Pexels License and a CC0 public-domain image. No attribution is required.";
+---
+<Base title="Photo credits | RouteRock" description={description} path="/photo-credits.html" crumbs={[{name:"Home",path:"/"},{name:"Photo credits",path:"/photo-credits.html"}]}>
+  <section class="band band-white page-intro">
+    <div class="wrap prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>Photo credits</li></ol></nav>
+      <h1>Photo credits</h1>
+      <p class="answer">The field photographs on this site were cropped so license plates, readable company lettering, and faces are not in frame. The Pexels License allows commercial use without attribution. The haul-road photograph is a Creative Commons CC0 1.0 public domain dedication, which requires no attribution.</p>
+      <ul>
+        <li>Haul road, red tri-axle dump truck: <a href="https://www.flickr.com/photos/132926214@N07/21292174059/">public domain dedication, CC0 1.0</a>.</li>
+        <li>Quarry floor: <a href="https://www.pexels.com/photo/industrial-dump-truck-on-a-dirt-construction-site-28442158/">Pexels</a>.</li>
+        <li>Hands holding a phone, no face: <a href="https://www.pexels.com/photo/person-holding-mobile-phone-on-brown-wooden-table-7563459/">Pexels</a>.</li>
+        <li>Articulated dump truck, window lettering out of frame: <a href="https://www.pexels.com/photo/muldenkipper-27627498/">Pexels</a>.</li>
+      </ul>
+      <p>The <a href="/gallery.html">gallery</a> is this field set. Product screens are on <a href="/features.html">features</a>.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,37 @@
+---
+interface Props {
+  href?: string;
+  text?: string;
+}
+const {
+  href = "/contact.html#demo",
+  text = "Fifteen minutes on the driver flow, then what the company can see today. The request goes to demo@routerockhub.com.",
+} = Astro.props;
+---
+
+<section class="cta" aria-labelledby="demo-close">
+  <div class="cta-layout">
+    <img
+      class="cta-still"
+      src="/assets/photos/haul-road-dump-960.webp"
+      srcset="/assets/photos/haul-road-dump-640.webp 640w, /assets/photos/haul-road-dump-960.webp 960w, /assets/photos/haul-road-dump-1400.webp 1400w"
+      sizes="(min-width: 980px) 38vw, 100vw"
+      width="1400"
+      height="854"
+      alt="A red tri-axle dump truck on a highway construction grade"
+      loading="lazy"
+      decoding="async"
+    />
+    <div class="cta-copy">
+      <p class="kicker">RouteRock</p>
+      <h2 id="demo-close">Book a demo</h2>
+      <p>{text}</p>
+      <ul class="cta-facts">
+        <li>About 15 minutes</li>
+        <li>Monday–Friday, 7 AM–4 PM ET</li>
+        <li>We respond within 24 hours</li>
+      </ul>
+      <p><a class="button" href={href}>Book a demo</a></p>
+    </div>
+  </div>
+</section>

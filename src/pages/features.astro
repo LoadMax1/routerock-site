@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+import Screen from "../components/Screen.astro";
+const description =
+  "RouteRock keeps the clock, the ticket photo, and location while a driver is clocked in. See what is available now, in beta, and on the roadmap.";
+---
+
+<Base
+  title="Dump truck ticketing app and hauling software | RouteRock"
+  description={description}
+  path="/features.html"
+  image="/assets/og/features.jpg"
+  imageAlt="RouteRock logo beside a dump truck on a quarry floor"
+  crumbs={[{ name: "Home", path: "/" }, { name: "Features", path: "/features.html" }]}
+  serviceName="Dump truck ticketing"
+  serviceDescription={description}
+  faqIds={["what-does-routerock-do-today", "what-is-in-the-dump-truck-ticketing-app", "which-phones-does-it-support"]}
+>
+  <section class="band band-white page-intro">
+    <div class="wrap split">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>Features</li></ol></nav>
+        <p class="kicker">Product</p>
+        <h1>Dump truck ticketing, with the clock beside the photo.</h1>
+        <p class="answer">Drivers photograph the ticket, open it full screen, and the company can view it. Clock times are captured automatically, and drivers cannot edit them. RouteRock is in early access for fleets in all 50 states.</p>
+        <p><a class="button" href="/contact.html#demo">Book a demo</a></p>
+      </div>
+      <Screen id="03-ticket-upload" alt="RouteRock dump truck ticket photo upload with a Submit Ticket button" loading="eager" />
+    </div>
+  </section>
+
+  <section class="band band-paper" aria-labelledby="now">
+    <div class="wrap">
+      <h2 id="now">Available now</h2>
+      <div class="board pair">
+        <a class="shot" href="/time-clock.html"><figure><img src="/assets/photos/haul-road-dump-960.webp" width="960" height="586" alt="A red tri-axle dump truck on a highway construction grade" loading="lazy" decoding="async" /></figure><div><p class="tag">Available now</p><h3>Time clock</h3><p>Clock in and out with auto-captured times. Drivers cannot edit them.</p></div></a>
+        <a class="shot" href="/digital-load-tickets.html" id="digital-load-tickets"><figure><img src="/assets/photos/quarry-dump-960.webp" width="960" height="588" alt="A dump truck on a quarry floor" loading="lazy" decoding="async" /></figure><div><p class="tag">Available now</p><h3>Digital load tickets</h3><p>Photograph or pick a dump or scale ticket from the camera or gallery while on shift.</p></div></a>
+        <a class="shot" href="/driver-app.html"><figure><img src="/assets/photos/hands-phone-960.webp" width="960" height="612" alt="A person's hands holding a phone with a blank screen" loading="lazy" decoding="async" /></figure><div><p class="tag">Available now</p><h3>Driver app</h3><p>Ticket history, missing-ticket alerts, and an offline queue for clock events and GPS points.</p></div></a>
+        <a class="shot" href="/how-it-works.html"><figure class="mock" role="img" aria-label="A drawn record with a clock mark and ruled lines"><div class="mock-sheet"><span class="mock-k"><i></i>On record</span><span class="mock-line"></span><span class="mock-line short"></span><span class="mock-photo"></span></div></figure><div><p class="tag">Available now</p><h3>Company visibility</h3><p>Office admins and dispatchers see clock times, ticket photos, and location from the shift.</p></div></a>
+      </div>
+      <p>Companies manage the truck roster, sub-haulers, and office admin access at <a href="https://app.routerockhub.com">app.routerockhub.com</a>. Every role can reset a forgotten password from the portal sign-in. When RouteRock support opens a company account to fix something, the session is logged.</p>
+      <p>Ticket photos are not queued offline. A connection is required to submit a ticket photo.</p>
+    </div>
+  </section>
+
+  <section class="band band-white" aria-labelledby="beta">
+    <div class="wrap">
+      <h2 id="beta">Beta, and what is on the roadmap</h2>
+      <p class="answer">Beta items are turned on for a small group of early-access fleets in the web portal, or are still in testing. Roadmap items are not available yet. No launch date is listed. Arrival times are not included.</p>
+      <div class="board">
+        <a class="shot" href="/dispatch.html"><figure><img src="/assets/photos/articulated-dump-960.webp" width="960" height="675" alt="An articulated dump truck at work, with window lettering out of frame" loading="lazy" decoding="async" /></figure><div><p class="tag">Beta</p><h3>Dispatch board</h3><p>The office assigns jobs and can send one to a sub-hauler's RouteRock company, which accepts or declines. Nothing is texted or emailed.</p></div></a>
+        <a class="shot" href="/ocr-ticket-reading.html" id="ocr-ticket-reading"><figure class="mock" role="img" aria-label="A drawn ticket with ruled fields read from a photo"><div class="mock-sheet"><span class="mock-k"><i></i>Fields</span><span class="mock-line short"></span><span class="mock-line"></span><span class="mock-photo"></span></div></figure><div><p class="tag">Beta</p><h3>OCR ticket reading</h3><p>Reads fields from an uploaded ticket photo. It is part of Pro. Pro is not sold yet.</p></div></a>
+        <a class="shot" href="/invoicing.html"><figure class="mock" role="img" aria-label="A drawn invoice sheet with a photo mark and ruled lines"><div class="mock-sheet"><span class="mock-k"><i></i>Invoice</span><span class="mock-line"></span><span class="mock-line short"></span><span class="mock-photo"></span></div></figure><div><p class="tag">Beta</p><h3>Invoicing</h3><p>Customer invoices from approved tickets, with a fuel surcharge stored on each invoice.</p></div></a>
+      </div>
+      <h3>Also in beta</h3>
+      <ul>
+        <li>Driver payroll with pay periods in the web portal, limited to the company account and office admins.</li>
+        <li>Customer totals, a ticket-to-invoice tie-out, and an hours-to-pay tie-out.</li>
+      </ul>
+      <h3>On the roadmap</h3>
+      <ul>
+        <li>Automatic yard clock-in, an offline ticket photo queue, a missed-ticket photo for a finished shift, weekly hours without clocking in, a check-in after 10 hours on the clock, password reset in the app, and a sub-hauler dispatch inbox.</li>
+        <li>Live fleet map and live status on active hauls. Arrival times are not included.</li>
+        <li>Geofencing and route history.</li>
+        <li>Accounts receivable, driver settlements, and QuickBooks-style export.</li>
+        <li>Fleet profit and operations reports.</li>
+        <li>A notification center beyond missing-ticket alerts.</li>
+      </ul>
+      <p>Read <a href="/construction-hauling-software.html">construction hauling software</a> or <a href="/how-it-works.html">how a haul gets on record</a>.</p>
+    </div>
+  </section>
+</Base>

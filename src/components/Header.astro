@@ -1,0 +1,45 @@
+---
+import { productLinks, companyLinks } from "../data/site";
+const path = Astro.url.pathname;
+const here = (href: string) => (path === href ? "page" : undefined);
+const inArticles = path.startsWith("/articles");
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/">
+      <img src="/assets/brand/logo-horizontal.svg" alt="RouteRock" width="410" height="100" />
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        <li class="menu">
+          <button type="button" aria-expanded="false" aria-controls="menu-product">Product</button>
+          <ul id="menu-product">
+            {productLinks.map((link) => (
+              <li><a href={link.href} aria-current={here(link.href)}>{link.label}</a></li>
+            ))}
+          </ul>
+        </li>
+        <li><a href="/construction-hauling-software.html" aria-current={here("/construction-hauling-software.html")}>Construction hauling</a></li>
+        <li><a href="/pricing.html" aria-current={here("/pricing.html")}>Pricing</a></li>
+        <li class="menu">
+          <button type="button" aria-expanded="false" aria-controls="menu-company">Company</button>
+          <ul id="menu-company">
+            {companyLinks.map((link) => (
+              <li>
+                <a href={link.href} aria-current={link.href === "/articles/" ? (inArticles ? "page" : undefined) : here(link.href)}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </li>
+      </ul>
+      <a class="button" href="/contact.html#demo">Book a demo</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import Screen from "../components/Screen.astro";
+const description = "Drivers photograph a dump or scale ticket, or pick one from the gallery. Submitted photos stay in a list. Missing-ticket alerts flag a haul that still needs one.";
+---
+<Base title="Digital load tickets for dump trucks | RouteRock" description={description} path="/digital-load-tickets.html" image="/assets/og/features.jpg" imageAlt="RouteRock logo beside a dump truck on a quarry floor" crumbs={[{name:"Home",path:"/"},{name:"Features",path:"/features.html"},{name:"Digital load tickets",path:"/digital-load-tickets.html"}]} serviceName="Digital load tickets" serviceDescription={description} faqIds={["how-do-haulers-stop-losing-paper-tickets","can-drivers-upload-a-ticket-from-the-phone-s-photo-gallery","where-are-submitted-tickets-listed","when-does-a-missing-ticket-get-an-alert","what-is-an-electronic-dump-truck-ticket-e-ticket"]}>
+  <section class="band band-white page-intro">
+    <div class="wrap split">
+      <div>
+        <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/features.html">Features</a></li><li>Digital load tickets</li></ol></nav>
+        <p class="kicker">Available now</p>
+        <h1>Proof for every load, as a photo.</h1>
+        <p class="answer">The driver photographs the dump ticket or the scale ticket, or picks one from the gallery, while on shift. The company and the driver can open that photo full screen. Missing-ticket alerts flag a haul that still needs one after the threshold.</p>
+      </div>
+      <Screen id="04-submitted-tickets" alt="RouteRock list of submitted dump truck ticket photos" loading="eager" />
+    </div>
+  </section>
+  <section class="band band-paper" aria-labelledby="included">
+    <div class="wrap">
+      <h2 id="included">What's included</h2>
+      <ul>
+        <li>Camera capture or a pick from the phone's gallery, while on shift.</li>
+        <li>Submitted tickets stay in a list. The photo opens full screen.</li>
+        <li>Missing-ticket alerts after the threshold.</li>
+        <li>Ticket photos are not held in the offline queue. A connection is required to submit one.</li>
+      </ul>
+      <p>Tons and material stay on the ticket. The photo replaces the paper slip. <a href="/ocr-ticket-reading.html">OCR ticket reading</a>, which reads fields from the photo, is Beta. A ticket-to-invoice tie-out is in beta with a small group of early-access fleets. An offline ticket photo queue is on the roadmap.</p>
+      <p>See the <a href="/driver-app.html">driver app</a>, <a href="/invoicing.html">invoicing</a>, and <a href="/articles/how-to-stop-losing-dump-truck-tickets.html">how fleets stop losing tickets</a>.</p>
+    </div>
+  </section>
+</Base>
