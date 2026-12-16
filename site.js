@@ -1,12 +1,15 @@
 (function () {
   document.documentElement.classList.add("js");
 
-  // Bind before any later code can throw. The form action is FormSubmit, so a
-  // missed listener still must not POST this page (GitHub Pages returns 405).
+  // Native POST to FormSubmit. The ajax endpoint is too slow and sometimes
+  // reports a false activation error, so the browser should wait on the
+  // normal form action and follow _next. The action is FormSubmit, not this
+  // page (GitHub Pages returns 405 for a POST to contact.html).
   var demoForm = document.getElementById("demo-form");
   if (demoForm) {
     var demoStatus = document.getElementById("demo-form-status");
     var demoSubmit = demoForm.querySelector("[type='submit']");
+    var demoSending = false;
 
     function demoValue(id) {
       var field = document.getElementById(id);
@@ -58,6 +61,7 @@
     demoForm.addEventListener(
       "submit",
       function (event) {
+        if (demoSending) return;
         event.preventDefault();
         clearDemoErrors();
         if (demoStatus) {
@@ -83,70 +87,24 @@
           return;
         }
 
-        var email = demoValue("demo-email");
-        var payload = {
-          Name: demoValue("demo-name"),
-          Company: demoValue("demo-company"),
-          Email: email,
-          _replyto: email,
-          Phone: demoValue("demo-phone"),
-          "Trucks in fleet": demoValue("demo-trucks"),
-          Message: demoValue("demo-message"),
-          _subject: "RouteRock demo request",
-          _template: "table",
-          _captcha: "false",
-          _honey: ""
-        };
+        var replyTo = document.getElementById("demo-replyto");
+        if (replyTo) replyTo.value = demoValue("demo-email");
 
-        if (demoSubmit) demoSubmit.disabled = true;
-        var controller = typeof AbortController === "function" ? new AbortController() : null;
-        var timer = window.setTimeout(function () {
-          if (controller) controller.abort();
-        }, 20000);
-        var request = {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-          },
-          body: JSON.stringify(payload)
-        };
-        if (controller) request.signal = controller.signal;
+        demoSending = true;
+        if (demoSubmit) {
+          demoSubmit.disabled = true;
+          demoSubmit.textContent = "Sending...";
+          demoSubmit.setAttribute("aria-busy", "true");
+        }
+        showDemoStatus("success", "Sending...");
+        document.dispatchEvent(new CustomEvent("rr-demo-form-success"));
 
-        fetch("https://formsubmit.co/ajax/demo@routerockhub.com", request)
-          .then(function (response) {
-            return response.text().then(function (text) {
-              var body = null;
-              try {
-                body = text ? JSON.parse(text) : null;
-              } catch (err) {
-                body = null;
-              }
-              return { ok: response.ok, body: body };
-            });
-          })
-          .then(function (result) {
-            window.clearTimeout(timer);
-            var accepted =
-              result.ok &&
-              result.body &&
-              (result.body.success === true || result.body.success === "true");
-            if (!accepted) throw new Error("formsubmit");
-            demoForm.hidden = true;
-            showDemoStatus(
-              "success",
-              "Request sent. It went to demo@routerockhub.com. We'll use the email you entered to set up the demo."
-            );
-            document.dispatchEvent(new CustomEvent("rr-demo-form-success"));
-          })
-          .catch(function () {
-            window.clearTimeout(timer);
-            if (demoSubmit) demoSubmit.disabled = false;
-            showDemoStatus(
-              "error",
-              "The form did not send. Try again, or email demo@routerockhub.com."
-            );
-          });
+        // Let GA and Clarity queue the event, then hand the POST to the browser.
+        // form.submit() does not re-fire this listener. There is no timeout:
+        // FormSubmit can take more than a minute, then redirects to _next.
+        window.setTimeout(function () {
+          demoForm.submit();
+        }, 400);
       },
       true
     );
