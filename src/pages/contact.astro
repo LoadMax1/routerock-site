@@ -4,9 +4,9 @@ const description = "Book a RouteRock demo. About 15 minutes on the driver flow 
 ---
 <Base title="Book a RouteRock demo | dump truck hauling software" description={description} path="/contact.html" image="/assets/og/contact.jpg" imageAlt="RouteRock logo with the words Book a demo" crumbs={[{name:"Home",path:"/"},{name:"Contact",path:"/contact.html"}]} ctaHref="#demo" ctaText="The form asks for name, company, email, phone, trucks in fleet, and a message. It emails demo@routerockhub.com." faqIds={["how-do-i-book-a-demo","how-do-i-get-started","see-this-workflow-in-a-demo"]}>
   <section class="band band-white page-intro" id="demo">
-    <div class="wrap">
+    <div class="wrap contact-layout">
+      <div>
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>Contact</li></ol></nav>
-      <p class="kicker">About 15 minutes</p>
       <h1>Book a demo</h1>
       <p class="answer">The demo covers the driver flow and what the company can see today. Send the form. It emails demo@routerockhub.com. Support hours are Monday–Friday, 7:00 AM–4:00 PM Eastern Time. We respond within 24 hours.</p>
       <form id="demo-form" class="demo-form" method="post" action="https://formsubmit.co/demo@routerockhub.com" enctype="multipart/form-data" novalidate>
@@ -46,17 +46,17 @@ const description = "Book a RouteRock demo. About 15 minutes on the driver flow 
       </form>
       <p id="demo-form-status" class="form-status" role="status" tabindex="-1" hidden></p>
       <p>Or email <a href="mailto:demo@routerockhub.com">demo@routerockhub.com</a>.</p>
-    </div>
-  </section>
-  <section class="band band-paper" aria-labelledby="see">
-    <div class="wrap">
-      <h2 id="see">What the demo covers</h2>
-      <div class="mosaic">
-        <article class="shot"><div><h3>Driver flow</h3><p>Sign in, clock in and out, and photograph or pick a dump ticket while on shift. The same path is on <a href="/how-it-works.html">how a haul gets on record</a>.</p></div></article>
-        <article class="shot"><div><h3>Company view</h3><p>Clock times, ticket photos, and location from the shift, plus trucks and sub-haulers in the portal.</p></div></article>
-        <article class="shot"><div><h3>Beta and the roadmap</h3><p>Dispatch, invoicing, payroll, and tie-out reports are in beta. A live map, geofencing, settlements, and reporting are on the roadmap. Arrival times are not included.</p></div></article>
       </div>
-      <p>Plans start with a free plan for 1 truck. <a href="/pricing.html">RouteRock pricing</a>. For help with an account, use <a href="/support.html">status and support</a>.</p>
+      <aside class="contact-aside">
+        <figure>
+          <img src="/assets/photos/quarry-dump-960.webp" width="960" height="588" alt="A dump truck on a quarry floor" />
+        </figure>
+        <h2 id="see">What the demo covers</h2>
+        <p>The driver clocks in and photographs a ticket while on shift. That path is on <a href="/how-it-works.html">how a haul gets on record</a>.</p>
+        <p>The company sees clock times, ticket photos, and location from the shift, plus trucks and sub-haulers in the portal.</p>
+        <p>Dispatch, invoicing, payroll, and tie-out reports are in beta. A live map, geofencing, settlements, and reporting are on the roadmap. Arrival times are not included.</p>
+        <p>Plans start with a free plan for 1 truck. <a href="/pricing.html">RouteRock pricing</a>. For an account already running, use <a href="/support.html">status and support</a>.</p>
+      </aside>
     </div>
   </section>
 </Base>

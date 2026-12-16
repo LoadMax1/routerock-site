@@ -1,9 +1,21 @@
 ---
 import Base from "../layouts/Base.astro";
 import Picture from "../components/Picture.astro";
+import faq from "../data/faq.json";
+
 const title = "RouteRock — Dump Truck Hauling Software for Fleets";
 const description =
   "RouteRock is construction hauling software for dump-truck fleets nationwide. Drivers clock in and photograph load tickets. Book a demo.";
+const faqIds = [
+  "how-much-does-routerock-cost",
+  "can-drivers-edit-their-clock-times",
+  "does-it-work-without-cell-signal",
+  "is-routerock-dump-truck-dispatch-software",
+];
+const allFaqs = faq.flatMap((section) => section.items);
+const shorts = faqIds
+  .map((id) => allFaqs.find((item) => item.id === id))
+  .filter((item) => item != null);
 ---
 
 <Base
@@ -14,9 +26,12 @@ const description =
   imageAlt="RouteRock logo beside a red tri-axle dump truck on a highway grade"
   preload="/assets/photos/haul-road-dump-960.webp"
   crumbs={[{ name: "Home", path: "/" }]}
+  faqIds={faqIds}
+  faqSchemaOnly={true}
+  ctaText="Fifteen minutes. The driver clocks in, photographs the ticket, and you see the record the company keeps today."
 >
   <section class="hero">
-    <div class="hero-media slides-3">
+    <div class="hero-media">
       <Picture
         base="/assets/photos/haul-road-dump"
         widths={[640, 960, 1400, 2000]}
@@ -48,19 +63,19 @@ const description =
       />
     </div>
     <div class="hero-copy">
-      <p class="kicker">Early access</p>
-      <h1>The ticket, the clock, and the haul on one record.</h1>
-      <p>Paper slips get lost. Hours get argued. The office still needs proof for the load.</p>
+      <h1>The haul, on one record.</h1>
+      <p>Paper slips get lost. Hours get argued. RouteRock keeps the clock, the ticket photo, and the shift.</p>
       <div class="hero-actions">
         <a class="button" href="/contact.html#demo">Book a demo</a>
         <a class="quiet" href="/how-it-works.html">See how a haul gets on record</a>
       </div>
     </div>
   </section>
+
   <section class="band band-white">
     <div class="wrap">
       <p class="answer">
-        RouteRock is construction hauling software for dump-truck fleets nationwide, in all 50 states. Drivers clock in from the phone and photograph the load ticket. The company sees the clock, the ticket photo, and location from the shift. Book a demo. Support is email only, Monday–Friday, 7:00 AM–4:00 PM Eastern Time. We respond within 24 hours.
+        RouteRock is construction hauling software for dump-truck fleets nationwide, in all 50 states. It is in early access. Drivers clock in from the phone and photograph the load ticket. The company sees the clock, the ticket photo, and location from the shift. Book a demo. Support is email only, Monday–Friday, 7:00 AM–4:00 PM Eastern Time. We respond within 24 hours.
       </p>
     </div>
   </section>
@@ -68,13 +83,13 @@ const description =
   <section class="band band-paper" aria-labelledby="product">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="product">What the product holds today</h2>
-        <p>Available now is in the app. Beta is on for a small group of early-access fleets, or still in testing. The rest of the path is on the roadmap. No launch date is listed.</p>
+        <h2 id="product">What the product holds</h2>
+        <p>Six parts of the haul record. Available now is in the product. Beta is on for a small group of early-access fleets, or still in testing.</p>
       </div>
-      <div class="mosaic">
-        <a class="shot shot-lead" href="/time-clock.html">
+      <div class="board">
+        <a class="shot" href="/time-clock.html">
           <figure>
-            <Picture base="/assets/photos/haul-road-dump" widths={[640, 960, 1400]} width="2000" height="1220" sizes="(min-width: 980px) 46vw, 100vw" alt="A red tri-axle dump truck on a highway construction grade" />
+            <Picture base="/assets/photos/haul-road-dump" widths={[640, 960]} width="2000" height="1220" sizes="(min-width: 980px) 30vw, 100vw" alt="A red tri-axle dump truck on a highway construction grade" />
           </figure>
           <div>
             <p class="tag">Available now</p>
@@ -84,7 +99,7 @@ const description =
         </a>
         <a class="shot" href="/digital-load-tickets.html">
           <figure>
-            <Picture base="/assets/photos/quarry-dump" widths={[640, 960]} width="1600" height="981" sizes="(min-width: 980px) 24vw, 100vw" alt="A dump truck on a quarry floor" />
+            <Picture base="/assets/photos/quarry-dump" widths={[640, 960]} width="1600" height="981" sizes="(min-width: 980px) 30vw, 100vw" alt="A dump truck on a quarry floor" />
           </figure>
           <div>
             <p class="tag">Available now</p>
@@ -94,7 +109,7 @@ const description =
         </a>
         <a class="shot" href="/driver-app.html">
           <figure>
-            <Picture base="/assets/photos/hands-phone" widths={[640, 960]} width="1200" height="765" sizes="(min-width: 980px) 24vw, 100vw" alt="A person's hands holding a phone with a blank screen" />
+            <Picture base="/assets/photos/hands-phone" widths={[640, 960]} width="1200" height="765" sizes="(min-width: 980px) 30vw, 100vw" alt="A person's hands holding a phone with a blank screen" />
           </figure>
           <div>
             <p class="tag">Available now</p>
@@ -104,7 +119,7 @@ const description =
         </a>
         <a class="shot" href="/dispatch.html">
           <figure>
-            <Picture base="/assets/photos/articulated-dump" widths={[640, 960]} width="1100" height="773" sizes="(min-width: 980px) 24vw, 100vw" alt="An articulated dump truck at work, with window lettering out of frame" />
+            <Picture base="/assets/photos/articulated-dump" widths={[640, 960]} width="1100" height="773" sizes="(min-width: 980px) 30vw, 100vw" alt="An articulated dump truck at work, with window lettering out of frame" />
           </figure>
           <div>
             <p class="tag">Beta</p>
@@ -113,8 +128,14 @@ const description =
           </div>
         </a>
         <a class="shot" href="/invoicing.html">
-          <figure>
-            <img src="/assets/screens/06-missing-ticket-alert-780.webp" srcset="/assets/screens/06-missing-ticket-alert-390.webp 390w, /assets/screens/06-missing-ticket-alert-780.webp 780w" sizes="(min-width: 980px) 24vw, 100vw" width="390" height="845" alt="RouteRock missing-ticket alert for a haul that still needs a ticket photo" loading="lazy" decoding="async" />
+          <figure class="mock" role="img" aria-label="A drawn invoice sheet with a photo mark and ruled lines">
+            <div class="mock-sheet">
+              <span class="mock-k"><i></i>Invoice</span>
+              <span class="mock-line"></span>
+              <span class="mock-line short"></span>
+              <span class="mock-line"></span>
+              <span class="mock-photo"></span>
+            </div>
           </figure>
           <div>
             <p class="tag">Beta</p>
@@ -123,8 +144,14 @@ const description =
           </div>
         </a>
         <a class="shot" href="/ocr-ticket-reading.html" id="ocr-ticket-reading">
-          <figure>
-            <img src="/assets/screens/03-ticket-upload-780.webp" srcset="/assets/screens/03-ticket-upload-390.webp 390w, /assets/screens/03-ticket-upload-780.webp 780w" sizes="(min-width: 980px) 24vw, 100vw" width="390" height="845" alt="RouteRock dump truck ticket photo upload with a Submit Ticket button" loading="lazy" decoding="async" />
+          <figure class="mock" role="img" aria-label="A drawn ticket with ruled fields read from a photo">
+            <div class="mock-sheet">
+              <span class="mock-k"><i></i>Fields</span>
+              <span class="mock-line short"></span>
+              <span class="mock-line"></span>
+              <span class="mock-line short"></span>
+              <span class="mock-photo"></span>
+            </div>
           </figure>
           <div>
             <p class="tag">Beta</p>
@@ -136,105 +163,141 @@ const description =
     </div>
   </section>
 
-  <section class="band band-white reveal" aria-labelledby="why">
-    <div class="wrap why">
-      <div>
-        <p class="kicker">Why RouteRock</p>
-        <h2 id="why">The record should still be there when the truck gets back.</h2>
-      </div>
-      <dl>
-        <div>
-          <dt>Lost paper</dt>
-          <dd>A slip in the cab can get wet, torn, or left behind. The driver photographs the ticket. Submitted photos stay in a list, and a missing-ticket alert flags the haul that still needs one.</dd>
-        </div>
-        <div>
-          <dt>Argued hours</dt>
-          <dd>A handwritten time and a remembered start often do not match. Clock-in and clock-out fill in on their own. Drivers cannot edit them.</dd>
-        </div>
-        <div>
-          <dt>No shift location</dt>
-          <dd>GPS runs only while the driver is clocked in, then stops. The company sees that location. It is not an ELD, and it needs no in-cab hardware.</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="band band-paper reveal" aria-labelledby="flow">
+  <section class="band band-navy why-board" aria-labelledby="why">
     <div class="wrap">
-      <h2 id="flow">Ticket, then load, then invoice</h2>
-      <div class="flow">
+      <h2 id="why">Why RouteRock</h2>
+      <div class="why-grid">
         <article>
-          <span class="flow-index">01</span>
-          <span class="flow-name">Ticket</span>
-          <p>The driver photographs the dump or scale ticket on shift, or picks one from the gallery. <a href="/digital-load-tickets.html">Digital load tickets</a> are available now.</p>
+          <p class="why-num">01</p>
+          <h3>The ticket stays</h3>
+          <p>A paper slip gets wet, torn, or left in the cab. The driver photographs it. The photo stays in a list, and a missing-ticket alert flags the haul that still needs one.</p>
         </article>
         <article>
-          <span class="flow-index">02</span>
-          <span class="flow-name">Load</span>
-          <p>The photo stays with that haul. Missing-ticket alerts flag a load that still needs one after the threshold.</p>
+          <p class="why-num">02</p>
+          <h3>The clock is locked</h3>
+          <p>A handwritten time and a remembered start often do not match. Clock-in and clock-out fill in on their own. Drivers cannot edit them.</p>
         </article>
         <article>
-          <span class="flow-index">03</span>
-          <span class="flow-name">Invoice</span>
-          <p>Customer invoices from approved tickets are in beta for a small group of early-access fleets, with a fuel surcharge stored on each invoice. <a href="/invoicing.html">Invoicing</a> is not on for every fleet yet.</p>
+          <p class="why-num">03</p>
+          <h3>Location, only on shift</h3>
+          <p>GPS runs while the driver is clocked in, then stops. No in-cab hardware. It is not an ELD.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="band band-white reveal" aria-labelledby="compare">
+  <section class="band band-white" aria-labelledby="flow">
     <div class="wrap">
-      <h2 id="compare">Paper, a spreadsheet, or a group text</h2>
-      <div class="table-scroll">
-        <table class="ledger">
-          <caption class="visually-hidden">How a haul record is kept on paper versus in RouteRock</caption>
-          <thead>
-            <tr>
-              <th scope="col">Haul record</th>
-              <th scope="col">Paper, sheets, and texts</th>
-              <th scope="col">RouteRock</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Clock-in</th>
-              <td>Hours written on a ticket, a sheet, or a text.</td>
-              <td>Available now. Times fill in. Drivers cannot edit them.</td>
-            </tr>
-            <tr>
-              <th scope="row">Ticket</th>
-              <td>A paper slip that can be lost or damaged.</td>
-              <td>Available now. A photo from the camera or the gallery, while on shift.</td>
-            </tr>
-            <tr>
-              <th scope="row">Missing ticket</th>
-              <td>The gap shows up when someone looks for the slip.</td>
-              <td>Available now. An alert after the threshold.</td>
-            </tr>
-            <tr>
-              <th scope="row">On shift</th>
-              <td>Location is whatever someone calls in.</td>
-              <td>Available now on Core. GPS runs only during the shift and stops at clock-out.</td>
-            </tr>
-            <tr>
-              <th scope="row">No signal</th>
-              <td>A note kept until someone can type it in.</td>
-              <td>Available now. Clock events and GPS points queue. Ticket photos do not.</td>
-            </tr>
-            <tr>
-              <th scope="row">Dispatch</th>
-              <td>Jobs passed by text or a phone call.</td>
-              <td>Beta. A board can assign a job and send it to a sub-hauler. Arrival times are not included.</td>
-            </tr>
-            <tr>
-              <th scope="row">Invoice</th>
-              <td>Tickets and hours gathered before a bill goes out.</td>
-              <td>Beta. Invoices from approved tickets, with a fuel surcharge on each invoice.</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="section-head">
+        <h2 id="flow">Ticket, load, invoice</h2>
+        <p>The haul moves in that order. Ticket and load are available now. Invoice is in beta for a small group of early-access fleets.</p>
       </div>
-      <p class="note">Free includes the clock, tickets, history, missing-ticket alerts, and the portal. GPS is on Core. <a href="/pricing.html">See pricing</a> or <a href="/construction-hauling-software.html">construction hauling software</a>.</p>
+      <div class="path">
+        <article>
+          <figure>
+            <Picture base="/assets/photos/quarry-dump" widths={[640, 960]} width="1600" height="981" sizes="(min-width: 980px) 30vw, 100vw" alt="A dump truck on a quarry floor" />
+          </figure>
+          <div>
+            <span class="flow-index">01</span>
+            <h3>Ticket</h3>
+            <p>The driver photographs the dump or scale ticket on shift, or picks one from the gallery. <a href="/digital-load-tickets.html">Digital load tickets</a>.</p>
+          </div>
+        </article>
+        <article>
+          <figure>
+            <Picture base="/assets/photos/haul-road-dump" widths={[640, 960]} width="2000" height="1220" sizes="(min-width: 980px) 30vw, 100vw" alt="A red tri-axle dump truck on a highway construction grade" />
+          </figure>
+          <div>
+            <span class="flow-index">02</span>
+            <h3>Load</h3>
+            <p>The photo stays with that haul. Missing-ticket alerts flag a load that still needs one after the threshold.</p>
+          </div>
+        </article>
+        <article>
+          <figure class="mock" role="img" aria-label="A drawn invoice tied to a photographed load">
+            <div class="mock-sheet">
+              <span class="mock-k"><i></i>From the load</span>
+              <span class="mock-line"></span>
+              <span class="mock-line short"></span>
+              <span class="mock-photo"></span>
+            </div>
+          </figure>
+          <div>
+            <span class="flow-index">03</span>
+            <h3>Invoice</h3>
+            <p>Customer invoices from approved tickets, with a fuel surcharge on each invoice. <a href="/invoicing.html">Invoicing</a> is in beta, not on for every fleet.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-paper" aria-labelledby="gallery-strip">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="gallery-strip">In the field</h2>
+        <p><a href="/gallery.html">Open the gallery</a>. The same photographs, caption-free.</p>
+      </div>
+      <div class="film">
+        <a href="/gallery.html">
+          <img src="/assets/photos/haul-road-dump-960.webp" width="960" height="586" alt="A red tri-axle dump truck on a highway construction grade" loading="lazy" decoding="async" />
+        </a>
+        <a href="/gallery.html">
+          <img src="/assets/photos/quarry-dump-960.webp" width="960" height="588" alt="A dump truck on a quarry floor" loading="lazy" decoding="async" />
+        </a>
+        <a href="/gallery.html">
+          <img src="/assets/photos/articulated-dump-960.webp" width="960" height="675" alt="An articulated dump truck at work, with window lettering out of frame" loading="lazy" decoding="async" />
+        </a>
+        <a href="/gallery.html">
+          <img src="/assets/photos/hands-phone-960.webp" width="960" height="612" alt="A person's hands holding a phone with a blank screen" loading="lazy" decoding="async" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-white" aria-labelledby="rates">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="rates">Per truck, published</h2>
+        <p>No setup fee. No contract. Unlimited users on paid plans. <a href="/pricing.html#calculator">Open the cost calculator</a>.</p>
+      </div>
+      <div class="rates">
+        <article class="rate">
+          <span>Free</span>
+          <strong>$0</strong>
+          <p>1 truck and 1 driver. GPS is not included.</p>
+        </article>
+        <article class="rate">
+          <span>Core</span>
+          <strong>$15</strong>
+          <p>Per truck each month, or $12 billed annually.</p>
+        </article>
+        <article class="rate">
+          <span>Pro</span>
+          <strong>$25</strong>
+          <p>Pro is <span class="tag-soon">Coming soon</span> and is not sold. $20 billed annually.</p>
+        </article>
+        <article class="rate">
+          <span>Fleet</span>
+          <strong>Quote</strong>
+          <p>26 or more trucks. <a href="/founding-fleet.html">Founding Core is $11.25</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-paper home-faq" aria-labelledby="home-faq">
+    <div class="wrap">
+      <h2 id="home-faq">A few direct answers</h2>
+      <div class="faq">
+        {shorts.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <div class="faq-panel" set:html={item.a} />
+          </details>
+        ))}
+      </div>
+      <p><a href="/faq.html">All questions</a></p>
     </div>
   </section>
 </Base>
