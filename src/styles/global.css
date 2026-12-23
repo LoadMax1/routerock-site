@@ -304,6 +304,8 @@ p { margin: 0 0 0.9rem; }
   text-underline-offset: 0.2em;
 }
 
+.haul-strip { display: none; }
+
 .band { padding: 4.2rem 0; }
 .band-white { background: var(--white); }
 .band-paper { background: var(--paper); }
@@ -706,4 +708,76 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; transition: opacity
   .ledger thead { display: none; }
   .ledger tr { display: block; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
   .ledger td, .ledger th { display: block; border: 0; padding: 0.15rem 0; }
+}
+@media (max-width: 480px) {
+  .hero-home,
+  .hero-home .hero-copy {
+    min-height: calc(100svh - var(--header) - 1px - 3.4rem - 5.2rem);
+  }
+  .hero-home .hero-copy {
+    justify-content: flex-end;
+    padding: 7vh 1.15rem 1.1rem;
+  }
+  .hero-home .hero-copy h1 {
+    margin: 0 0 0.55rem;
+  }
+  .hero-home .hero-copy p {
+    margin-bottom: 0.75rem;
+  }
+  .hero-home .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-top: 0.15rem;
+  }
+  .haul-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 0.35rem 0.55rem;
+    min-height: 5.2rem;
+    margin: 0 0 0.2rem;
+    padding: 0.7rem 1rem 0.85rem;
+    list-style: none;
+    background: var(--navy);
+    color: var(--white);
+    border-top: 3px solid var(--orange);
+  }
+  .haul-strip li {
+    position: relative;
+    min-width: 0;
+  }
+  .haul-strip-index {
+    display: inline-block;
+    margin: 0 0 0.28rem;
+    padding-bottom: 0.12rem;
+    border-bottom: 3px solid var(--orange);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+  }
+  .haul-strip-label {
+    display: block;
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 1.18rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .haul-strip-beta {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--orange);
+    color: var(--navy);
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    padding: 0.2rem 0.34rem;
+  }
 }
